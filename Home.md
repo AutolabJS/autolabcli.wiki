@@ -13,7 +13,8 @@ Submission script does the following:
 At present, the execution nodes does not commit the **results/** directory to gitlab. But it easily can. In the above listed workflow, that is the only missing step.    
 
 
-####references####
+#### references ####
+hub @ github - similar goals [code](https://github.com/github/hub), [docs](https://hub.github.com/hub.1.html)    
 CS50 approach - [Ruby RPM](http://mirror.cs50.net/submit50/), [Shell script](https://github.com/cs50/submit50)    
 [Similar work](https://www.sitepoint.com/javascript-command-line-interface-cli-node-js/) by Lukas White    
 
