@@ -25,7 +25,7 @@ Code review requires the following items.
      
 1. Software quality
     1. documentation code using jsdoc with the following structure for each function / object description, syntax, example, sample output
-    1. List of opportunites for refactoring (improving) the code
+    1. List of opportunities for refactoring (improving) the code
     1. Compliance with [ES6](http://es6-features.org)
 
 ### NOTES ###
