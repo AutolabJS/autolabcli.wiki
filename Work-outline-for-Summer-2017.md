@@ -7,11 +7,21 @@
 | testing - mocha + chai + bats |  |
 | ----    50% code coverage | 12/06/2017 |
 | ----   100% code coverage | 18/06/2017 |
+| code review | 18/06/2017 |
 | codeclimate code quality to 4.0 | 24/06/2017 |
 | log display | 26/06/2017 |
 | config | 04/07/2017 |
 | pair/group programming | 15/07/2017 |
  
+
+Code review requires the following items.
+
+1. Review of functions in modules
+     1. The overall project structure
+     2. List of functions in each module with one line description
+     
+1. Software quality
+    1. documentation code using jsdoc with the following structure for each function / object description, syntax, example, sample output
 
 
 ### NOTES ###
