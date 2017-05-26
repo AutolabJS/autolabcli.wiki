@@ -1,14 +1,15 @@
 
     
-| Work Description | Deadline  |
-|-------- |:----------:|
-| travis with eslint and eslintrc | 03/06/2017 |
-| coveralls + istanbul test coverage setup | 06/06/2017 |
+| Work Description | Deadline  | status | Collaborator |
+|-------- |:----------:|:----------:|:----------:|
+| travis with eslint and eslintrc | ~~03/06/2017~~ | complete | Utkarsh Rai |
+| coveralls + istanbul test coverage setup | 31/05/2017 |
+| code review | 10/06/2017 | in-progress | Vaibhav Garg |
 | testing - mocha + chai + bats |  |
-| ----    50% code coverage | 12/06/2017 |
-| ----   100% code coverage | 18/06/2017 |
-| code review | 18/06/2017 |
+| ----    50% code coverage | 06/06/2017 |
+| ----   100% code coverage | 12/06/2017 |
 | codeclimate code quality to 4.0 | 24/06/2017 |
+| code review | 24/06/2017 |  |  |
 | log display | 26/06/2017 |
 | config | 04/07/2017 |
 | pair/group programming | 15/07/2017 |
