@@ -22,6 +22,7 @@ Code review requires the following items.
 1. Review of functions in modules
      1. The overall project structure
      2. List of functions in each module with one line description
+     3. Function call graphs for each of the top-level commands
      
 1. Software quality
     1. documentation code using jsdoc with the following structure for each function / object description, syntax, example, sample output
