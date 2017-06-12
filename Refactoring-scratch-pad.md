@@ -1,3 +1,4 @@
+1. package (Module dependency) diagram for autolabcli application.
 
 1. The view part right now is `console.log`. This is deeply embedded in the application. We need to consolidate the view part to one location so that multiple views can be supported from the same model-controller setup.
 
