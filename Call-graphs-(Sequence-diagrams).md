@@ -3,6 +3,7 @@ NOTE: These diagrams have been created by Vaibhav Garg
 ### Initialization ###
 Used for initializing the autolabcli application.
 
+<details><summary>PlantUML code for initialization</summary>
 ```
 @startuml
 Actor user
@@ -43,3 +44,5 @@ init -> console : log()
 init -> request : post()
 @enduml
 ```
+</details>
+
