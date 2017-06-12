@@ -3,6 +3,8 @@ NOTE: These diagrams have been created by Vaibhav Garg
 ### Initialization ###
 Used for initializing the autolabcli application.
 
+[[images/sequence-diagrams/init.png]]
+
 <details><summary>PlantUML code for initialization</summary>
 <pre>
 @startuml
@@ -49,6 +51,8 @@ init -> request : post()
 ### Create Repository ###
 Used for creating a repository on gitlab and creating a local git directory for the lab.
 
+[[images/sequence-diagrams/create-repo.png]]
+
 <details><summary>PlantUML code for Creating a repository</summary>
 <pre>
 @startuml
@@ -77,6 +81,8 @@ git -> request : post()
 ### Delete Repository ###
 Used for deleting an repository on gitlab and deleting the local git directory for the lab.
 
+[[images/sequence-diagrams/delete-repo.png]]
+
 <details><summary>PlantUML code for Deleting a repository</summary>
 <pre>
 @startuml
@@ -100,6 +106,8 @@ git -> request : delete()@enduml
 ### Change Host ###
 Used for changing the address of the AutolabJS host name.
 
+[[images/sequence-diagrams/change-host.png]]
+
 <details><summary>PlantUML code for Changing AutolabJS Server Address</summary>
 <pre>
 @startuml
@@ -117,23 +125,7 @@ git -> console : log()
 ### Change Language ###
 Used for changing the programming language for a lab.
 
-<details><summary>PlantUML code for Changing the programming language of a lab</summary>
-<pre>
-@startuml
-Actor user
-== Change Language ==
-autonumber
-user -> index : autolab git changelang
-index -> git : changeLang()
-git -> inquirer : prompt(question)
-git -> console : log()
-</pre>
-</details>
-
-
-
-### Change Language ###
-Used for changing the programming language for a lab.
+[[images/sequence-diagrams/change-lang.png]]
 
 <details><summary>PlantUML code for Changing the programming language of a lab</summary>
 <pre>
@@ -152,6 +144,8 @@ git -> console : log()
 
 ### Push Commits ###
 Used for commiting a lab to local git repo and pushing the changes to remote gitlab repository.
+
+[[images/sequence-diagrams/push-commits.png]]
 
 <details><summary>PlantUML code for push commits</summary>
 <pre>
@@ -178,47 +172,7 @@ git -> "status:Spinner" : stop()
 ### Submit Solution ###
 Used for submitting a lab for evaluation to AutolabJS.
 
-<details><summary>PlantUML code for submitting a lab solution to AutolabJS</summary>
-<pre>
-@startuml
-Actor user
-== Submit Solution ==
-autonumber
-user -> index : autolab submit
-index -> submit : submit()
-submit -> "spinner:Spinner" : setSpinnerString()
-submit -> "spinner:Spinner" : setSpinnerString()
-submit -> "spinner:Spinner" : start()
-submit -> "socket:require" : emit()
-submit -> "socket:require" : on()
-submit -> chalk : red()
-submit -> console : log()
-submit -> process : exit()
-submit -> "socket:require" : on()
-submit -> chalk : yellow()
-submit -> console : log()
-submit -> process : exit()
-submit -> "socket:require" : on()
-submit -> chalk : green()
-submit -> console : log()
-submit -> "table:Table" : toString()
-submit -> console : log()
-submit -> chalk : red()
-submit -> console : log()
-submit -> chalk : blue()
-submit -> console : log()
-submit -> chalk : yellow()
-submit -> console : log()
-submit -> console : log()
-submit -> "spinner:Spinner" : stop()
-submit -> process : exit()
-</pre>
-</details>
-
-
-
-### Submit Solution ###
-Used for submitting a lab for evaluation to AutolabJS.
+[[images/sequence-diagrams/submit.png]]
 
 <details><summary>PlantUML code for submitting a lab solution to AutolabJS</summary>
 <pre>
@@ -261,6 +215,8 @@ submit -> process : exit()
 ### Display Commands ###
 Used for displaying the list of commands.
 
+[[images/sequence-diagrams/display-list.png]]
+
 <details><summary>PlantUML code for displaying the list of commands</summary>
 <pre>
 @startuml
@@ -280,6 +236,8 @@ help -> console : log()
 
 ### Exit ###
 Used for cleaning up the local configuration and exiting.
+
+[[images/sequence-diagrams/exit.png]]
 
 <details><summary>PlantUML code for Exit</summary>
 <pre>
