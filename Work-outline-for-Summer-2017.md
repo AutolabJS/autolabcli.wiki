@@ -4,10 +4,10 @@
 |-------- |:----------:|:----------:|:----------:|
 | travis with eslint and eslintrc | ~~03/06/2017~~ | complete | Utkarsh Rai |
 | coveralls + istanbul test coverage setup | ~~31/05/2017~~ | complete | Utkarsh Rai |
-| code review | 10/06/2017 | in-progress | Vaibhav Garg |
-| gh-pages | 18/06/2017 | |
+| code review | ~~10/06/2017~~ | complete | Vaibhav Garg |
+| gh-pages | ~~18/06/2017~~ | complete | Vaibhav Garg |
 | testing - mocha + chai + bats |  |
-| ----    50% code coverage (lib/git.js, lib/init.js) | 06/06/2017 | in-progress | Kartikeya Jain |
+| ----    50% code coverage (lib/git.js, lib/init.js) | 06/06/2017 | in-progress | Vaibhav Garg, Kartikeya Jain |
 | ----   100% code coverage (lib/help.js, lib/rev.js, lib/submit.js) | 12/06/2017 | in-progress | Utkarsh Rai |
 | codeclimate code quality to 4.0 | 24/06/2017 |
 | code review | 24/06/2017 |  |  |
