@@ -2,6 +2,8 @@
 
 1. The view part right now is `console.log`. This is deeply embedded in the application. We need to consolidate the view part to one location so that multiple views can be supported from the same model-controller setup.
 
+1. The user interface libraries -  chalk, color, console, figlet, inquirer, cli-table and spinner - are used for user interface. They are deeply embedded in all js files in lib/ directory.
+
 1. What is the preferred way of specifying the module exports? Are we following the preferred way? In `lib/help.js`, the crux of the work is done on the module.exports line. Is there a better way?
 
 1. Debug messages sent to log manager by [Winston logger](https://github.com/winstonjs/winston).
