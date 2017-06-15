@@ -10,3 +10,4 @@ JSDoc - [home](http://usejsdoc.org/), [tutorial](https://dzone.com/articles/intr
 ## Books to Read ##
 [Speaking JavaScript](http://speakingjs.com/)    
 [Book list](http://jsbooks.revolunet.com/)    
+Venkat Subramaniam - Test-Driving JavaScript Applications: Rapid, Confident, Maintainable Code    
