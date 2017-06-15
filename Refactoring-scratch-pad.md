@@ -1,6 +1,10 @@
 1. package (Module dependency) diagram for autolabcli application.
 
+1. Choose the ES2015 programming language style and constructs for new code.
+
 1. The view part right now is `console.log`. This is deeply embedded in the application. We need to consolidate the view part to one location so that multiple views can be supported from the same model-controller setup.
+
+1. We will use either caporal.js or commander.js. Sebastin Santy is looking into making a choice.
 
 1. The user interface libraries -  chalk, color, console, figlet, inquirer, cli-table and spinner - are used for user interface. They are deeply embedded in all js files in lib/ directory.
 
