@@ -8,6 +8,7 @@ caporal.js - building commandline apps in node.js [website](https://github.com/m
 JSDoc - [home](http://usejsdoc.org/), [tutorial](https://dzone.com/articles/introduction-jsdoc)
 
 ## Books to Read ##
-[Speaking JavaScript](http://speakingjs.com/)    
+[Eloquent Javascript](http://eloquentjavascript.net/)    
+[ExploringJS](http://exploringjs.com/index.html) - [Speaking JavaScript](http://speakingjs.com/), [Exploring ES6](http://exploringjs.com/es6.html), [Exploring ES2016 and ES2017](http://exploringjs.com/es2016-es2017.html)        
 [Book list](http://jsbooks.revolunet.com/)    
 Venkat Subramaniam - Test-Driving JavaScript Applications: Rapid, Confident, Maintainable Code    
