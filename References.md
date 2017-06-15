@@ -2,6 +2,8 @@
 
 ### Frameworks ###
 caporal.js - building commandline apps in node.js [website](https://github.com/mattallty/Caporal.js), [tutorial](https://www.sitepoint.com/scaffolding-tool-caporal-js/)    
+commander.js - most-popular CLI framework in node.js [website](https://github.com/tj/commander.js/)    
+[lodash](http://kitcambridge.be/blog/say-hello-to-lo-dash/) - [tutorial](http://kitcambridge.be/blog/say-hello-to-lo-dash/)    
 
 ## Documentation ##
 
