@@ -7,6 +7,8 @@ commander.js - most-popular CLI framework in node.js [website](https://github.co
 [vantage](https://github.com/dthree/vantage) - CLI + SSH + REPL for your live node app; built on top of vorpal    
 [lodash](http://kitcambridge.be/blog/say-hello-to-lo-dash/) - [tutorial](http://kitcambridge.be/blog/say-hello-to-lo-dash/)    
 [node-config](https://github.com/lorenwest/node-config) - node.js configuration library    
+[Crypto-js](https://github.com/brix/crypto-js) - crypto library.    
+
 
 
 ## Documentation ##
