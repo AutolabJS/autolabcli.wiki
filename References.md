@@ -12,8 +12,12 @@ commander.js - most-popular CLI framework in node.js [website](https://github.co
 
 
 ## Documentation ##
-
 JSDoc - [home](http://usejsdoc.org/), [tutorial](https://dzone.com/articles/introduction-jsdoc)
+
+
+## Testing ##
+CLI Testing - use [child process](https://nodejs.org/dist/latest-v6.x/docs/api/child_process.html) and [streams](https://nodejs.org/dist/latest-v6.x/docs/api/stream.html) modules along with [mocha](http://mochajs.org/) and [chai](http://chaijs.com/). [tutorial](https://robawilkinson.github.io/2015/06/20/mocking-stdin-stdout-in-node/)       
+[Streams documenatation](https://github.com/substack/stream-handbook)    
 
 ## Books to Read ##
 [Eloquent Javascript](http://eloquentjavascript.net/)    
