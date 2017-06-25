@@ -23,4 +23,5 @@ CLI Testing - use [child process](https://nodejs.org/dist/latest-v6.x/docs/api/c
 [Eloquent Javascript](http://eloquentjavascript.net/)    
 [ExploringJS](http://exploringjs.com/index.html) - [Speaking JavaScript](http://speakingjs.com/), [Exploring ES6](http://exploringjs.com/es6.html), [Exploring ES2016 and ES2017](http://exploringjs.com/es2016-es2017.html)        
 [Book list](http://jsbooks.revolunet.com/)    
+[superherojs](http://superherojs.com/) - compilation of resources    
 Venkat Subramaniam - Test-Driving JavaScript Applications: Rapid, Confident, Maintainable Code    
