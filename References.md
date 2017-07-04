@@ -3,12 +3,12 @@
 ### Frameworks ###
 caporal.js - building commandline apps in node.js [website](https://github.com/mattallty/Caporal.js), [tutorial](https://www.sitepoint.com/scaffolding-tool-caporal-js/)    
 commander.js - most-popular CLI framework in node.js [website](https://github.com/tj/commander.js/)    
-[vorpal](https://github.com/dthree/vorpal) - immersive CLI builder framework    
+[vorpal](https://github.com/dthree/vorpal) - immersive CLI builder framework, [good code structure](https://stackoverflow.com/questions/38261365/how-to-separate-commands-into-files-vorpal-js)    
 [vantage](https://github.com/dthree/vantage) - CLI + SSH + REPL for your live node app; built on top of vorpal    
 [lodash](http://kitcambridge.be/blog/say-hello-to-lo-dash/) - [tutorial](http://kitcambridge.be/blog/say-hello-to-lo-dash/)    
 [node-config](https://github.com/lorenwest/node-config) - node.js configuration library    
 [Crypto-js](https://github.com/brix/crypto-js) - crypto library.    
-
+[inquirer.js](https://github.com/SBoudrias/Inquirer.js/) - a node.js library for creating interactive CLI    
 
 
 ## Documentation ##
