@@ -39,3 +39,7 @@
    ```
     (Ref: inspiration for this modularity is a similar code structuring used by vorpal.js as explained in [this stackoverflow answer](https://stackoverflow.com/questions/38261365/how-to-separate-commands-into-files-vorpal-js))    
 
+
+### References ###
+
+1. [mastering cli apps](http://michaelbrooks.ca/deck/jsconf2013/#/)    
