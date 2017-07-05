@@ -42,4 +42,5 @@
 
     index.js                    ---> imports the required modules from cli/ and invokes them one after another to create all the commands
    ```
+    (Ref: inspiration for this modularity is a similar code structuring used by vorpal.js as explained in [this stackoverflow answer](https://stackoverflow.com/questions/38261365/how-to-separate-commands-into-files-vorpal-js))    
 
