@@ -43,3 +43,4 @@
 ### References ###
 
 1. [mastering cli apps](http://michaelbrooks.ca/deck/jsconf2013/#/)    
+1. [Mocking stdin and stdout in node](http://robawilkinson.github.io/2015/06/20/mocking-stdin-stdout-in-node/)    
