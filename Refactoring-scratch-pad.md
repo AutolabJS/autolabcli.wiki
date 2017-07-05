@@ -2,8 +2,6 @@
 
 1. Choose the ES2016 programming language style and constructs for new code.
 
-1. The view part right now is `console.log`. This is deeply embedded in the application. We need to consolidate the view part to one location so that multiple views can be supported from the same model-controller setup.
-
 1. We will use caporal.js. Sebastin Santy is looking into making a choice. As per Sebastin Santy, the advantages of caporal.js over commander.js are:
     1. Caporal more documented with good documentation.
     2. Is more open with their code quality and coverage.
@@ -12,8 +10,6 @@
     5. Also, after taking a quick look at package.json, I feel that commander is probably coded bottom up whereas caporal is built upon many known-libraries, some of which we are also using.
     6. Supporting the above statement, the caporal structure seems to fit our existing codebase because of the similarities in the libraries.
 
-
-1. The user interface libraries -  chalk, color, console, figlet, inquirer, cli-table and spinner - are used for user interface. They are deeply embedded in all js files in lib/ directory.
 
 1. Debug messages sent to log manager by [Winston logger](https://github.com/winstonjs/winston). Caporal already has winston embedded in it. Make use of it.
 
