@@ -36,8 +36,27 @@
       (each of the modules in cli/ export an object with add(program) method that adds all the required commands to the incoming program object and returns the program object.) 
 
     index.js                    ---> imports the required modules from cli/ and invokes them one after another to create all the commands
+
+    test/
+      test.js                   ---> functional tests on index.js
+      data/                     ---> data / files required for running the tests
+      lib/ 
+        model/                  ---> directory for tests on lib/model
+          init.js
+          git.js
+          help.js
+          rev.js
+          submit.js
+
+        cli/                      ---> directory for tests on lib/cli
+          init.js
+          git.js
+          submit.js
+
    ```
     (Ref: inspiration for this modularity is a similar code structuring used by vorpal.js as explained in [this stackoverflow answer](https://stackoverflow.com/questions/38261365/how-to-separate-commands-into-files-vorpal-js))    
+
+    The test directories mirror the code structure in the spirit of TDD.    
 
 
 ### References ###
