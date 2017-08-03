@@ -1,7 +1,7 @@
 Please follow the instructions given below to submit labs to autolab software.
 
 1. Open a bash shell terminal in Ubuntu 16.04 x86_64 operating system.
-1. Install node.js and npm packages using the [tutorial](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-16-04) to install node v6.x. The node installation also installs a matching **npm* tool.
+1. Install node.js and npm packages using the [tutorial](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-16-04) to install **node v6.x**. The node installation also installs a matching **npm** tool.
 1. Install autolabcli software using the command,    
     ```shell
     $npm install -g autolabcli
