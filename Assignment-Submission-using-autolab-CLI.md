@@ -4,8 +4,14 @@ Please follow the instructions given below to submit labs to autolab software.
 1. Install node.js and npm packages using the [tutorial](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-16-04) to install **node v6.x**. The node installation also installs a matching **npm** tool.
 1. Install autolabcli software using the command,    
     ```shell
-    $npm install -g autolabcli
+    $npm install -g @autolabjs/autolabcli
     ```
+1. Configure git with user details.
+    ```shell
+    $ git config --global user.name "John Doe"
+    $ git config --global user.email johndoe@example.com
+    ```
+    You only have to enter the user information once per system.'
 1. Create a lab directory matching the lab name. For example, if you are doing _lab1_, then create a directory named _lab1_.    
     ```shell
     $mkdir -p lab1/java
@@ -29,10 +35,14 @@ Please follow the instructions given below to submit labs to autolab software.
     ```shell
     $autolab git push
     ```
-    you will be prompted for a commit message. For the benefit of your future self, give a meaningful commit message.
+    you will be prompted for a commit message. For the benefit of your future self, give a meaningful commit message.    
+1. Change programming language choice of an eval using the script    
+    ```
+    $ autolab
+
 1. Submit for evaluation
     ```shell
-    $autolab submit
+    $autolab prefs changelog
     ```
 1. Erase your credentials from local computer.
     ```shell
