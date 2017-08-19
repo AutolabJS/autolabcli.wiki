@@ -42,7 +42,7 @@ Please follow the instructions given below to submit labs to autolab software.
 
 1. Submit for evaluation
     ```shell
-    $autolab prefs changelog
+    $autolab prefs changelang
     ```
 1. Erase your credentials from local computer.
     ```shell
