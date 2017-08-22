@@ -36,13 +36,13 @@ Please follow the instructions given below to submit labs to autolab software.
     $autolab git push
     ```
     you will be prompted for a commit message. For the benefit of your future self, give a meaningful commit message.    
-1. Change programming language choice of an eval using the script    
+1. The default submission language is `java`. If you wish, you can change programming language choice of an eval using the script    
     ```
-    $ autolab
+    $ autolab prefs changelang
 
 1. Submit for evaluation
     ```shell
-    $autolab prefs changelang
+    $autolab submit
     ```
 1. Erase your credentials from local computer.
     ```shell
