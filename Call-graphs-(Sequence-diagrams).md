@@ -249,3 +249,8 @@ user -> index : autolab exit
 index -> rev : exit()
 </pre>
 </details>
+
+
+### References ###
+1. [PlantUML documentation](http://plantuml.com/PlantUML_Language_Reference_Guide.pdf)
+1. PlantUML [online service](http://www.plantuml.com/plantuml/uml/SyfFKj2rKt3CoKnELR1Io4ZDoSa70000)
