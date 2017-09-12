@@ -9,6 +9,7 @@ commander.js - most-popular CLI framework in node.js [website](https://github.co
 [node-config](https://github.com/lorenwest/node-config) - node.js configuration library    
 [Crypto-js](https://github.com/brix/crypto-js) - crypto library.    
 [inquirer.js](https://github.com/SBoudrias/Inquirer.js/) - a node.js library for creating interactive CLI    
+[abbrev-js](https://github.com/isaacs/abbrev-js) - provide abbreviation of terms for CLI tools    
 
 
 ## Documentation ##
