@@ -1,1 +1,168 @@
-Testing Cucumber
+## BDD using Cucumber.js
+
+Cucumber is a testing framework for behavior driven development. It works by allowing you to define your tests in **Gherkin** form, and makes these gherkins executable by tying them to code.
+
+Gherkin is the **Domain Specific Language (DSL**) that is used for writing Cucumber tests. It allows for test scripts to be written in a human readable format, which can then be shared between all of the stakeholders in the product development.
+
+### Installation
+
+Cucumber.js is available as an npm module.
+
+``$ npm install cucumber``
+
+### Gherkins
+In a Gherkin defined test, you have the concept of features and scenarios. These are analogous to test suites and test cases in other testing frameworks, allowing for a clean way to structure your tests.
+
+A scenario is literally just a single test. It should test exactly one thing in your application.
+A feature is a group of related scenarios. As such, it will test many related things in your application. Ideally the features in the Gherkin files will closely map on to the Features in the application — hence the name.
+
+Every Gherkin file contains exactly one feature, and every feature contains one or more scenarios.
+Scenarios are then comprised of steps, which are ordered in a specific manner:
+
+* Given – These steps are used to set up the initial state before you do your test
+* When – These steps are the actual test that is to be executed
+* Then – These steps are used to assert on the outcome of the test
+
+Gherkin files are designed to be _human readable_, and to give benefit to anyone involved in the product development. This includes non-technical people, so the Gherkin files should always be written in business language and not technical language.
+
+#### An Example Gherkin Test
+The following is an example Gherkin for searching Google for Cucumber.js:
+
+```
+Given I have loaded Google
+When I search for "cucumber.js"
+Then the first result is "GitHub - cucumber/cucumber-js: Cucumber for JavaScript"
+```
+### Cucumber.js
+
+Once you have written your test cases in Gherkin form, you need some way to execute them. In the JavaScript world, there is a module called Cucumber.js that allows you to do this. It works by allowing you to define JavaScript code that it can connect to the various steps defined inside of your Gherkin files. It then runs the tests by loading the Gherkin files and executing the JavaScript code associated with each step in the correct order.
+
+For example, in the above example you would have the following steps:
+
+```Javascript
+Given('I have loaded Google', function() {});
+When('I search for {stringInDoubleQuotes}', function() {});
+Then('the first result is {stringInDoubleQuotes}', function() {});
+```
+
+### A Cucumber.js Test Example
+Here is a simple example to test addition in math using cucumber.js.
+
+Set up the project - 
+```
+$ npm init
+$ npm install --save-dev cucumber
+$ mkdir features steps
+```
+The Gherkins code goes into the _features_ directory and the corresponding JavaScript code goes into step _directory_.
+
+Create a new file in features directory called _addition.feature_ and add this - 
+```
+Feature: Addition
+  Scenario: 1 + 0
+    Given I start with 1
+    When I add 0
+    Then I end up with 1
+
+  Scenario: 1 + 1
+    Given I start with 1
+    When I add 1
+    Then I end up with 2
+```
+
+
+Create a new file in features directory called _addition.js_ and add this - 
+```Javascript
+const defineSupportCode = require('cucumber').defineSupportCode;
+const assert = require('assert');
+
+defineSupportCode(function({ Given, Then, When }) {
+  let answer = 0;
+
+  Given('I start with {int}', function (input) {
+    answer = input;
+  });
+  When('I add {int}', function (input) {
+    answer = answer + input;
+  });
+  Then('I end up with {int}', function (input) {
+    assert.equal(answer, input);
+  });
+});
+```
+The **defineSupportCode** hook is Cucumber.js’s way of allowing you to provide code that it will use for a variety of different situations. Essentially any time you want to write code that Cucumber will call directly, it needs to be inside one of these blocks.
+
+Placeholders are placed into the step string, and these placeholders will be extracted out from the Gherkins files and made available as parameters to your function.
+
+Execute the test like this -
+
+`$ ./node_modules/.bin/cucumber.js features/ -r steps/`
+
+The -r flag is a directory containing JavaScript files to automatically require for the tests.
+
+And the output will be as follows, indication that all the cases have passed.
+```
+Feature: Addition
+
+  Scenario: 1 + 0
+   Given I start with 1
+   When I add 0
+   Then I end up with 1
+
+  Scenario: 1 + 1
+   Given I start with 1
+   When I add 1
+   Then I end up with 2
+
+2 scenarios (2 passed)
+6 steps (6 passed)
+0m00.001s
+```
+
+### Asynchronous Step Definitions
+
+Similar to **Mocha**, we can pass a callback function to the test case to handle asynchronous code. For example -
+```Javascript
+When('I make an API call using callbacks', function(done) {
+  request('http://localhost:3000/api/endpoint', (err, response, body) => {
+    if (err) {
+      done(err);
+    } else {
+      doSomethingWithResponse(body);
+      done();
+    }
+  });
+});
+```
+The alternative is to return a Promise from your step then the step will only be considered to have finished when the Promise is settled. If the Promise is rejected then the step will have failed, and if the Promise is fulfilled then the step will have succeeded.
+
+The previous example can be rewritten as -
+
+```Javascript
+When('I make an API call using promises', function() {
+  return fetch('http://localhost:3000/api/endpoint')
+    .then(res => res.json())
+    .then(body => doSomethingWithResponse(body));
+});
+```
+
+### Scenario Outlines
+Scenario outlines are a way of generating scenarios from a table of test data. This allows for parameterised testing in an even more efficient way than before, since we can have the exact same test script repeated many times with different values inserted.
+
+Here is an example -
+```
+Feature: Addition
+
+  Scenario Outline: <a> + <b>
+    Given I start with <a>
+    When I add by <b>
+    Then I end up with <answer>
+
+  Examples:
+    | a | b | answer |
+    | 1 | 0 | 1      |
+    | 1 | 1 | 2      |
+    | 2 | 2 | 4      |
+```
+
+### References
