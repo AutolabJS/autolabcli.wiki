@@ -1,4 +1,4 @@
-## Mocha Testing Framework with Chai
+## Mocha Testing Framework
 Mocha is a feature-rich JavaScript test framework running on Node.js and in the browser, making asynchronous testing simple. Mocha tests run serially, allowing for flexible and accurate reporting, while mapping uncaught exceptions to the correct test cases.
 
 ### Installation
@@ -48,6 +48,15 @@ it('should save without error', function(done) {
       });
 });
 ```
+This can be rewritten as -
+
+```javascript
+it('should save without error', function(done) {
+      var user = new User('Luna');
+      user.save(done);
+});
+```
+
 Here we are passing a callback (named _done()_ ) to the it block which indicates the end of the test when called. We save the user, which is an asynchronous operation and pass a callback which then call _done()_ on success. If done is called with an Error object this indicates that the test has failed.
 
 ### Working with Promises
