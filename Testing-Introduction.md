@@ -10,7 +10,7 @@ Testing in NodeJS is can become tricky because of its asynchronous nature. But, 
 Before we dive into each one of these testing frameworks, let us understand what TDD and BDD mean.
 
 ## What is TDD?
-TDD stands for **“Test Driven Development”**. It is a software development process that relies on the repetition of a very short development cycle: first the developer writes an (initially failing) automated test case that defines a desired improvement or new function, then produces the minimum amount of code to pass that test, and finally refactors the new code to acceptable standards. The goal of TDD  can be view as specification and not validation. In other words, it’s one way to think through your requirements or design before your write your functional code.
+TDD stands for **“Test Driven Development”**. It is a software development process that relies on the repetition of a very short development cycle: first the developer writes an (initially failing) automated test case that defines a desired improvement or new function, then produces the minimum amount of code to pass that test, and finally refactors the new code to acceptable standards. The goal of TDD  can be viewed as specification and not validation. In other words, it’s one way to think through your requirements or design before your write your functional code.
 
 ![tdd-flow](http://www.agiledata.org/images/tddSteps.jpg)
 
