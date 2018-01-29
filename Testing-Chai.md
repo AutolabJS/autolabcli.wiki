@@ -67,6 +67,46 @@ const chai = require('chai')
   , expect = chai.expect
   , should = chai.should();
 ```
+### Chai Assertions for Promises
+
+Chai as Promised extends Chai with a fluent language for asserting facts about promises.
+
+#### Installation
+
+``npm install chai-as-promised --save-dev``
+
+#### Usage
+
+
+```Javascript
+const chai = require("chai");
+const chaiAsPromised = require("chai-as-promised");
+ 
+chai.use(chaiAsPromised);
+
+var expect = chai.expect;
+chai.should();
+```
+
+Instead of manually wiring up your expectations to a promise's fulfilled and rejected handlers:
+
+```Javascript
+doSomethingAsync().then(
+    function (result) {
+        result.should.equal("foo");
+        done();
+    },
+    function (err) {
+       done(err);
+    }
+);
+```
+you can write code that expresses what you really mean:
+
+```Javascript
+return doSomethingAsync().should.eventually.equal("foo");
+```
 
 ### References
-[Chai Assertion Library](http://chaijs.com/)
+* [Chai Assertion Library](http://chaijs.com/)
+* [Chai-As-Promied](https://github.com/domenic/chai-as-promised)
