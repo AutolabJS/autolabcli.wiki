@@ -17,3 +17,8 @@ TDD stands for **“Test Driven Development”**. It is a software development p
 
 ## What is BDD?
 BDD stands for **“Behaviour Driven Development”**. It is a software development process that emerged from TDD. It includes the practice of writing tests first, but focuses on tests which describe behavior, rather than tests which test a unit of implementation. This provides software development and management teams with shared tools and a shared process to collaborate on software development. BDD is largely facilitated through the use of a simple domain-specific language (DSL) using natural language constructs (e.g., English-like sentences) that can express the behavior and the expected outcomes. Mocha and Cucumber are built around the concepts of BDD.
+
+## References
+* [Introduction to Test Driven Development](http://agiledata.org/essays/tdd.html)
+* [Test-driven development](https://en.wikipedia.org/wiki/Test-driven_development)
+* [Behavior-driven development](https://en.wikipedia.org/wiki/Behavior-driven_development)
