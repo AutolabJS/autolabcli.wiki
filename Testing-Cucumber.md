@@ -8,7 +8,7 @@ Gherkin is the **Domain Specific Language (DSL**) that is used for writing Cucum
 
 Cucumber.js is available as an npm module.
 
-``$ npm install cucumber``
+``$ npm install cucumber --save-dev``
 
 ### Gherkins
 In a Gherkin defined test, you have the concept of features and scenarios. These are analogous to test suites and test cases in other testing frameworks, allowing for a clean way to structure your tests.
@@ -71,7 +71,7 @@ Feature: Addition
 ```
 
 
-Create a new file in features directory called _addition.js_ and add this - 
+Create a new file in steps directory called _addition.js_ and add this - 
 ```Javascript
 const defineSupportCode = require('cucumber').defineSupportCode;
 const assert = require('assert');
@@ -134,15 +134,17 @@ When('I make an API call using callbacks', function(done) {
   });
 });
 ```
-The alternative is to return a Promise from your step then the step will only be considered to have finished when the Promise is settled. If the Promise is rejected then the step will have failed, and if the Promise is fulfilled then the step will have succeeded.
+Another way is to return a Promise from your step then the step will only be considered to have finished when the Promise is settled. If the Promise is rejected then the step will have failed, and if the Promise is fulfilled then the step will have succeeded.
+
+But a better way is to use async/await for better readability.
 
 The previous example can be rewritten as -
 
 ```Javascript
-When('I make an API call using promises', function() {
-  return fetch('http://localhost:3000/api/endpoint')
-    .then(res => res.json())
-    .then(body => doSomethingWithResponse(body));
+When('I make an API call using promises', async () => {
+   const res = await fetch('http://localhost:3000/api/endpoint');
+   const body = await res.json();
+   doSomethingWithResponse(body);
 });
 ```
 
@@ -163,6 +165,31 @@ Feature: Addition
     | 1 | 0 | 1      |
     | 1 | 1 | 2      |
     | 2 | 2 | 4      |
+```
+When we run it with the existing steps file, the result is exactly the same as before but it has significantly less repetition. You’ll actually see if you run this that it generates the exact same Scenarios as before in the output:
+
+```
+$ ./node_modules/.bin/cucumber.js features/ -r steps/
+Feature: Addition
+
+  Scenario: 1 + 0
+   Given I start with 1
+   When I add 0
+   Then I end up with 1
+
+  Scenario: 1 + 1
+   Given I start with 1
+   When I add 1
+   Then I end up with 2
+
+  Scenario: 2 + 2
+   Given I start with 2
+   When I add 2
+   Then I end up with 4
+
+3 scenarios (3 passed)
+9 steps (9 passed)
+0m00.001s
 ```
 
 ### References
