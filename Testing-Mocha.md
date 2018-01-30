@@ -33,7 +33,18 @@ Back in terminal run:
 
 `$ ./node_modules/mocha/bin/mocha test.js`
 
-Mocha will run the test and show that the test is passing.
+Mocha will run the test and show that the test is passing - 
+
+```
+$ ./node_modules/mocha/bin/mocha test.js
+
+  for Array
+    #indexOf()
+      ✓ should return -1 when the value is not present
+
+
+  1 passing (9ms)
+```
 
 ### Testing Asynchronous Code
 
@@ -83,6 +94,8 @@ describe('#find()', function() {
   });
 });
 ```
+**Note:** It is important to note that the _async/wait_ approach is preferred over the other two and it should be wherever possible. This is because async/await makes the code concise, clean and more readable.
+
 ### Hooks
 
 With its default “BDD”-style interface, Mocha provides the hooks _before(), after(), beforeEach()_, and _afterEach()_. These should be used to set up preconditions and clean up after your tests.
@@ -110,6 +123,34 @@ describe('hooks', function() {
 });
 
 ```
+
+For example: Suppose we have to stub a lot of functions in each of test-cases, this can be done in a _beforeEach()_ block and the functions can be restored in the _afterEach()_ block.
+
+```javascript
+describe('hooks', function() {
+  
+  const sandbox, obj;
+
+  before(function() {
+    sandbox = sinon.createSandbox();
+    obj = new MyObjct();
+  });
+
+  beforeEach(function() {
+    sandbox.stub(obj, 'method1');
+    sandbox.stub(obj, 'method2');
+    sandbox.stub(obj, 'method3');
+    sandbox.stub(obj, 'method4');
+  });
+
+  afterEach(function() {
+    sandbox.restore();
+  });
+
+  // test cases
+});
+```
+This example uses sinon stubs which is covered in sinon section.
 
 ### References
 * [Mocha](https://mochajs.org/)
