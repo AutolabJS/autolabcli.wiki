@@ -4,6 +4,8 @@ Unit Testing is a level of software testing where individual units/ components o
 
 Ideally, each test case is independent from the others. Substitutes such as method stubs, mock objects, and spies can be used to assist testing a module in isolation. These topics will be covered in more detail in the Sinon section.
 
+Mocha Testing framework is used in this project to write integration tests.
+
 ## Benefits of Unit Testing
 
 * Unit testing increases confidence in changing/ maintaining code. If good unit tests are written and if they are run every time any code is changed, we will be able to promptly catch any defects introduced due to the change. Also, if codes are already made less interdependent to make unit testing possible, the unintended impact of changes to any code is less.
