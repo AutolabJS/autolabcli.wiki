@@ -12,11 +12,11 @@ Sinon splits test-doubles into three types:
 
 * **Spies**, which offer information about function calls, without affecting their behavior
 * **Stubs**, which are like spies, but completely replace the function. This makes it possible to make a stubbed function do whatever you like — throw an exception, return a specific value, etc
-* **Mocks**, which make replacing whole objects easier by combining both spies and stubs
+* **Mocks**, which are fake methods (like spies) with pre-programmed behavior (like stubs) as well as _pre-programmed expectations_.
 
 ## Spies
 Spies are the simplest part of Sinon, and other functionality builds on top of them.
-The primary use for spies is to gather information about function calls. You can also use them to help verify things, such as whether a function was called or not and if the function has been called with right parameters.
+The primary use for spies is to gather information about function calls. You can also use them to help verify things, such as whether a function was called or not and if the function has been called with right parameters. Sinon spies just watch over the method under test. The method executes with its original functionality.
 
 ```Javascript
 const user = {
@@ -42,13 +42,72 @@ Stubs have all the functionality of spies, but instead of just spying on what a 
 
 To create an anonymous stub -
 ```Javascript
-var stub = sinon.stub();
+const myStub = sinon.stub();
 ```
+This anonymous function can be passed to another function which expects a callback function.
+
+Assume we have to stub _myMethod_ function of _myObj_. We can stub an existing function of an object -
+```Javascript
+const myStub = sinon.stub(myObj, 'myMethod');
+```
+This stubs the _myMethod_ function of _myObj_. This means that we can use myStub as a spy but during the execution of the test, the original function body is not executed.
+
 To call a fake function instead of an existing function -
 ```Javascript
-stub(myObj, 'myMethod').callsFake(myFakeMethod)
+const myStub = stub(myObj, 'myMethod').callsFake(myFakeMethod);
 ```
-Here we are faking the _myMethod_ of _myObj_ object with _myFakeMethod_. So, when the test runs, _myFakeMethod_ runs instead of _myMethod_ whenever its called.
+Here we are faking the _myMethod_ function of _myObj_ object with _myFakeMethod_. So, when the test runs, _myFakeMethod_ runs instead of _myMethod_ whenever its called.
+
+To restore the stubbed functions - 
+```Javascript
+myStub.restore();
+```
+## Mocks
+
+Mocks are fake methods (like spies) with pre-programmed behavior (like stubs) as well as _pre-programmed expectations_.
+
+They are primarily useful if you need to stub more than one function from a single object. If you only need to replace a single function, a stub is easier to use.
+
+To create a mock -
+```Javascript
+const myMock = sinon.mock(obj);
+```
+This creates a mock for the provided object. It does not change the object, but returns a mock object to set expectations on the object’s methods.
+
+To create an expectation -
+```Javascript
+const myExpectation = myMock.expects("method");
+```
+This overrides _obj.method_ with a mock function and returns that function.
+
+To verify the created expectations -
+```Javascript
+myMock.verify();
+```
+
+To restore all the mocked method -
+```Javascript
+myMock.restore();
+```
+
+An Example -
+Assume we have a Database object and we want to mock _save_ function of it. This can done done by -
+```Javascript
+  const info = { name: 'test' };
+  const expectedUser = {
+    nameLowercase: info.name.toLowerCase()
+  };
+  var mockDatabase = sinon.mock(Database);
+  mockDatabase.expects('save').once().withArgs(expectedUser);
+
+  setupNewUser(info); // Which calls Database.save() with expectedUser
+
+  mockDatabase.verify();
+  mockDatabase.restore();
+```
+This stubs the _save_ function of the database, and expects the _save_ function to have been called once with _expectedUser_. 
+
+Note that we define our expectations up front. Normally, the expectations would come last in the form of an assert function call. With a mock, we define it directly on the mocked function, and then only call verify in the end.
 
 ## Sinon Sandboxes
 
@@ -56,18 +115,28 @@ Sandboxes removes the need to keep track of every fake created, which greatly si
 
 To create a sandbox -
 ```Javascript
-var sandbox = sinon.createSandbox();
+const sandbox = sinon.createSandbox();
 ```
 An Example -
+
+Assume we have a function which does some processing and prints _result_ to the terminal.
 ```Javascript
-cont myAPI = { hello: function () {} };
+printResult(arg1, arg2) {
+    let result = arg1 + arg2;
+    console.log(result);
+}
+```
+We can stub the log method of console, to check if the passed result is as expected - 
+
+```Javascript
 const sandbox = sinon.createSandbox();
 
 describe('myAPI.hello method', function () {
-
+    
+    let logStub;
     beforeEach(function () {
         // stub out the `hello` method
-        sandbox.stub(myAPI, 'hello');
+        logStub = sandbox.stub(console, 'log');
     });
 
     afterEach(function () {
@@ -76,14 +145,8 @@ describe('myAPI.hello method', function () {
     });
 
     it('should be called once', function () {
-        myAPI.hello();
-        sinon.assert.calledOnce(myAPI.hello);
-    });
-
-    it('should be called twice', function () {
-        myAPI.hello();
-        myAPI.hello();
-        sinon.assert.calledTwice(myAPI.hello);
+        printResult(1, 2);
+        helloStub.should.have.been.calledWithExactly(3);
     });
 });
 ```
