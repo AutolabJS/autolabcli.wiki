@@ -67,6 +67,9 @@ const chai = require('chai')
   , expect = chai.expect
   , should = chai.should();
 ```
+### Preferred Approach
+We strongly prefer the use of BDD style _should_ as it makes the code more readable.
+
 ### Chai Assertions for Promises
 
 Chai as Promised extends Chai with a fluent language for asserting facts about promises.
@@ -84,7 +87,6 @@ const chaiAsPromised = require("chai-as-promised");
  
 chai.use(chaiAsPromised);
 
-var expect = chai.expect;
 chai.should();
 ```
 
@@ -105,6 +107,28 @@ you can write code that expresses what you really mean:
 
 ```Javascript
 return doSomethingAsync().should.eventually.equal("foo");
+```
+
+For Example, suppose we want to make an api call to an endpoint and examine the response to be as expected, 
+
+This is hows its done without chai-as-promised:
+
+```Javascript
+it('should get api/endpoint', (done) => {
+  fetch('http://localhost:3000/api/endpoint').then(
+     (response) => {
+        response.should.equal(myResObj);
+        done();
+     });
+});
+```
+
+But with chai-as-promised, this can be greatly simplified and improve readability:
+
+```Javascript
+it('should get api/endpoint', () => {
+  fetch('http://localhost:3000/api/endpoint').should.eventually.equal(myResObj);
+});
 ```
 
 ### References
