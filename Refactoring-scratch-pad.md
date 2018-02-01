@@ -58,6 +58,11 @@
 
     The test directories mirror the code structure in the spirit of TDD.    
 
+1. Filter sensitive output from stdout and stderr of console.
+
+1. Give helpful warnings about executing autolabcli from improperly configured directory. Give a suggestion with information about initialised directory and the current directory.
+
+1. Exception handling for all commands.
 
 ### References ###
 
