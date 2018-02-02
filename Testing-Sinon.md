@@ -58,6 +58,12 @@ const myStub = stub(myObj, 'myMethod').callsFake(myFakeMethod);
 ```
 Here we are faking the _myMethod_ function of _myObj_ object with _myFakeMethod_. So, when the test runs, _myFakeMethod_ runs instead of _myMethod_ whenever its called.
 
+We can stub a function to return a particular value when called with certain arguments -
+```Javascript
+const addStub = sinon.stub(myObj, 'add').withArgs(1,2).returns(3);
+```
+This means that when _add()_ function of _myObj_ is called with arguments _1,2_, it should return _3_.
+
 To restore the stubbed functions - 
 ```Javascript
 myStub.restore();
