@@ -121,6 +121,8 @@ Sinon is widely used in JavaScript to create test doubles. The three important t
 * Stubs - Which are same as stubs mentioned above plus they can do everything that a spy can.
 * Mocks - Which are same as the mocks mentioned above.
 
+More about sinon is covered in its own section.
+
 ## References
 * [Effective Unit Testing](https://the-eye.eu/public/Books/IT%20Various/effective_unit_testing.pdf)
 
