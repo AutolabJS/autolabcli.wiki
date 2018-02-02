@@ -115,6 +115,12 @@ mockDatabase.verify();
 ```
 A mock verifies that it executes exaclty as expected. For any other invocation—whether it’s to a different method or to findById() with parameter other than what we’ve told the mock object about—the mock will throw an exception, effectively failing the test. Similarly, the mock will complain if findById() is called more than once and it will complain if an expected interaction never took place.
 
+## The Sinon Framework
+Sinon is widely used in JavaScript to create test doubles. The three important test doubles of sinon are -
+* Spies - Which are same as the spies mentioned above.
+* Stubs - Which are same as stubs mentioned above plus they can do everything that a spy can.
+* Mocks - Which are same as the mocks mentioned above.
+
 ## References
 * [Effective Unit Testing](https://the-eye.eu/public/Books/IT%20Various/effective_unit_testing.pdf)
 
