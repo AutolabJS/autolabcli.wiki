@@ -4,6 +4,7 @@
 
 
 ### Developer Docs
+* [Submission Workflow](https://github.com/AutolabJS/autolabcli/wiki/Submission-Workflow)
 * [Proposed Module Structure](https://github.com/AutolabJS/autolabcli/wiki/AutolabcliNG)
 * [Refactoring Advice](https://github.com/AutolabJS/autolabcli/wiki/Refactoring-scratch-pad)
 * [Testing in Javascript](https://github.com/AutolabJS/autolabcli/wiki/Testing-in-JavaScript)
