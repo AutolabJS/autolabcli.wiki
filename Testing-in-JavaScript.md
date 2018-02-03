@@ -4,7 +4,7 @@ This is a quick start guide for writing test suite for nodejs applications. The 
 * [Unit Tests](https://github.com/AutolabJS/autolabcli/wiki/Testing-Unit-Tests): Explains the advantages of the unit tests
 * [Integration Tests](https://github.com/AutolabJS/autolabcli/wiki/Testing-Integration-Tests): Explains the advantages of the integration tests
 * [Feature Tests](https://github.com/AutolabJS/autolabcli/wiki/Testing-Feature-Tests): Explains the advantages of the feature tests
-* [Testing Stack](https://github.com/AutolabJS/autolabcli/wiki/Testing-Stack): List the preferred libraries for the ES6 projects
+* [Technology Stack](https://github.com/AutolabJS/autolabcli/wiki/Testing-Technology-Stack): List the preferred libraries for the ES6 projects
 * [Mocha](https://github.com/AutolabJS/autolabcli/wiki/Testing-Mocha): Tutorial cum coding style guide on Mocha unit test library
 * [Chai](https://github.com/AutolabJS/autolabcli/wiki/Testing-Chai): Tutorial cum coding style guide on Chai assertion library
 * [Sinon](https://github.com/AutolabJS/autolabcli/wiki/Testing-Sinon): Tutorial cum coding style guide on Sinon mock library
