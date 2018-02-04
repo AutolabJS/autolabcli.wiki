@@ -124,6 +124,7 @@ Sinon is widely used in JavaScript to create test doubles. The three important t
 More about sinon is covered in its own section.
 
 ## References
+1. Ch 11: Using Test Doubles, xUnit Test Patterns, Gerard Meszaros, Addison-Wesley, 2007.
 1. Ch 16: Mocking and Stubbing, Test-Driven JavaScript Development, Christian Johansen, Addison-Wesley, 2010.
 1. Ch 17: Writing Good Unit Tests, Test-Driven JavaScript Development, Christian Johansen, Addison-Wesley, 2010.
 1. Ch 3: Test Doubles, Effective Unit Testing, Lasse Koskela, Manning Publications, 2013.    
