@@ -22,7 +22,7 @@ Write your first test case as below:
 ```javascript
 describe('for Array #indexOf()', function() {
     it('should return -1 when the value is not present', function() {
-      expect([1,2,3].indexOf(4)).to.equal(-1);
+      [1,2,3].indexOf(4).should.equal(-1);
     });
 });
 ```
