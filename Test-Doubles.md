@@ -5,7 +5,6 @@ The main reasons for using test doubles are -
 *  Speed up test execution
 *  Make execution deterministic
 *  Simulate special conditions
-*  Gain access to hidden information
 
 The most common types of test doubles are -
 * stubs
@@ -18,19 +17,35 @@ A stub has no logic, and only returns what we tell it to return. Stubs can be us
 
 For example - 
 
-Assume we need to a function that logs some message using a logger:
+Assume we have a function which does some processing and prints _result_ to the terminal.
 ```Javascript
-function getUsername(username) {
- this.log(username);
- // logic to get username
+printResult(arg1, arg2) {
+    let result = arg1 + arg2;
+    console.log(result);
 }
 ```
-Here the actual functionality of the logger is not important to test the functionality of the getUsername() function.
-So we can just stub the log function of Logger to do nothing during this particular test - 
+We can stub the log method of console, to check if the passed result is as expected - 
+
 ```Javascript
-function logStub() {
-  // do nothing
-}
+
+describe('myAPI.hello method', function () {
+    
+    let logStub;
+    beforeEach(function () {
+        // stub out the `hello` method
+        logStub = sinon.stub(console, 'log');
+    });
+
+    afterEach(function () {
+        // restore the functionality of stub
+        logStub.restore();
+    });
+
+    it('should be called once', function () {
+        printResult(1, 2);
+        helloStub.should.have.been.calledWithExactly(3);
+    });
+});
 ```
 
 ## Fakes
@@ -68,7 +83,7 @@ class FakeUserRepository {
 
 }
 ```
-Here the _FakeUserRepository_ uses an array instead of connecting to the database, which simplifies the test.
+Here the _FakeUserRepository_ uses an array instead of connecting to the database, which simplifies the test. This isolates the object under test from its dependency ( remote database in this case) and also improves the running time of the tests since real database queries can take upto a few seconds.
 
 ## Spies
 A test spy is an object that records its interaction with other objects throughout the code base. When deciding if a test was successful based on the state of available objects alone is not sufficient, we can use test spies and make assertions on things such as the number of calls, arguments passed to specific functions, return values and more.
