@@ -1,4 +1,4 @@
-Sinon is a standalone test spies, stubs and mocks for JavaScript. Sinon helps eliminate complexity in tests by allowing you to easily create so called test-doubles. This is useful in unit tests where we can mock the dependencies of the module under test and only test if the module is performing as expected.
+Sinon is a standalone test spies, stubs and mocks for JavaScript. Sinon helps eliminate complexity in tests by allowing you to easily create so called test-doubles. This is useful in unit tests where we can mock the dependencies of the module under test and verify if the module is performing as expected, given its dependencies are all working as expected.
 
 ## Installation
 
@@ -156,6 +156,10 @@ describe('myAPI.hello method', function () {
     });
 });
 ```
+
+### Note
+
+Please note that it is important to **restore** all the test doubles created using spy. This is because sinon creates a wrapper around the object, which remains throughout the scope of the object. This is particularly undesirable when we create test doubles for global objects.
 
 ## References
 * [Sinon.js](http://sinonjs.org/releases/v4.2.2/)
