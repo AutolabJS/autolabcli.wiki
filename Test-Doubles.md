@@ -130,13 +130,20 @@ mockDatabase.verify();
 ```
 A mock verifies that it executes exaclty as expected. For any other invocation—whether it’s to a different method or to findById() with parameter other than what we’ve told the mock object about—the mock will throw an exception, effectively failing the test. Similarly, the mock will complain if findById() is called more than once and it will complain if an expected interaction never took place.
 
-## The Sinon Framework
-Sinon is widely used in JavaScript to create test doubles. The three important test doubles of sinon are -
-* Spies - Which are same as the spies mentioned above.
-* Stubs - Which are same as stubs mentioned above plus they can do everything that a spy can.
-* Mocks - Which are same as the mocks mentioned above.
+## Test Doubles Frameworks Used
+* Sinon is widely used in JavaScript to create test doubles. The three important test doubles of sinon are -
+  * Spies - Which are same as the spies mentioned above.
+  * Stubs - Which are same as stubs mentioned above plus they can do everything that a spy can.
+  * Mocks - Which are same as the mocks mentioned above.
+* Fake Server, provided by sinon, is used to faking the server.
+* mock-socket is used as a mocking library for socket.io.
 
-More about sinon is covered in its own section.
+
+More about sinon and mock-socket is covered in their respective section.
+
+## Guidelines for using test doubles
+
+Please note that we use only mocks in _unit tests_. Both mocks and spies are used in _integration tests_. Stubs should be used only when we need to stub a function that is computationally intensive and would take a few seconds to compute. This is because we need the test doubles in unit tests to have pre-programmed behavior as well as pre-programmed expectations. Spies are used along with mocks in integration tests. This is because we want to peek into the properties of a function call during the actual execution of that function using spies.
 
 ## References
 1. Ch 11: Using Test Doubles, xUnit Test Patterns, Gerard Meszaros, Addison-Wesley, 2007.
