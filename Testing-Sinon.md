@@ -18,13 +18,11 @@ We use only mocks in _unit tests_. Both mocks and spies are used in _integration
 
 # Unit Tests
 
-Only Sinon mocks are used in unit tests. This is because we need the test doubles in unit tests to have pre-programmed behavior as well as pre-programmed expectations.
+Only Sinon mocks are to be used in unit tests. This is because we need the test doubles in unit tests to have pre-programmed behaviour as well as pre-programmed expectations. Such a pre-programmed behaviour would isolate the methods under test from all the dependencies.
 
 ## Mocks
 
-Mocks are fake methods (like spies) with pre-programmed behavior (like stubs) as well as _pre-programmed expectations_.
-
-They are primarily useful if you need to stub more than one function from a single object.
+Mocks are fake methods with pre-programmed behaviour as well as _pre-programmed expectations_. Mocks are primarily useful to pre-program behaviour and expectations on any number of functions of a single object.
 
 To create a mock -
 ```Javascript
@@ -137,7 +135,7 @@ setNameSpy.restore();
 ```
 ## Stubs
 
-Stubs should be avoided in the project. They should be used only when we need to stub a function that is computationally intensive and would take a few seconds to compute.
+Stubs should be avoided in the project. They should be used only when we need to stub a function that is computationally intensive and would take a few seconds (more than 10 seconds) to compute.
 
 Stubs have all the functionality of spies, but instead of just spying on what a function does, a stub completely replaces it. In other words, when using a spy, the original function still runs, but when using a stub, it doesn’t.
 
