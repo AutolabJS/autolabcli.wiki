@@ -16,6 +16,10 @@ Sinon splits test-doubles into three types:
 
 We use only mocks in _unit tests_. Both mocks and spies are used in _integration tests_. Stubs should be used only when we need to stub a function that is computationally intensive and would take a few seconds to compute.
 
+### Note:
+Ideally, to mock the output provided by `console.log()`, sinon mocks must be used. But, it is observed that doing so produces erratic behavior. Hence the `log()` function of console is stubbed out using sinon stub. This is the only place where stubs are used in unit tests. An example of how to do so is present in the stubs section of this page.
+
+
 # Unit Tests
 
 Only Sinon mocks are to be used in unit tests. This is because we need the test doubles in unit tests to have pre-programmed behaviour as well as pre-programmed expectations. Such a pre-programmed behaviour would isolate the methods under test from all the dependencies.
@@ -168,6 +172,22 @@ To restore the stubbed functions -
 myStub.restore();
 ```
 
+Example - 
+
+```Javascript
+
+const myObj = {
+  printOutput = () => {
+   console.log('Hello World');
+  }
+}
+
+const logStub = sinon.stub(console, 'log');
+myObj.printOutput();
+logStub.should.have.been.calledWith('Hello World');
+logStub.restore();
+```
+Here we are testing the _printOutput()_ function of _myObj_ object to work as expected. We stub the _console.log()_ function because we just want to know if it has been called with the right argument and we do not want it to actually print anything to the terminal during the test.
 
 ## Note
 
