@@ -19,6 +19,8 @@ JSDoc - [home](http://usejsdoc.org/), [tutorial](https://dzone.com/articles/intr
 ## Testing ##
 CLI Testing - use [child process](https://nodejs.org/dist/latest-v6.x/docs/api/child_process.html) and [streams](https://nodejs.org/dist/latest-v6.x/docs/api/stream.html) modules along with [mocha](http://mochajs.org/) and [chai](http://chaijs.com/). [tutorial](https://robawilkinson.github.io/2015/06/20/mocking-stdin-stdout-in-node/)       
 [Streams documenatation](https://github.com/substack/stream-handbook)    
+[unit testing CLI programs](https://glebbahmutov.com/blog/unit-testing-cli-programs/)    
+
 
 ## Books to Read ##
 [Eloquent Javascript](http://eloquentjavascript.net/)    
