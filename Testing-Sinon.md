@@ -111,7 +111,7 @@ describe('myAPI.hello method', function () {
 ```
 # Integration Tests
 
-Spies are used along with mocks in integration tests. This is because we want to peek into the properties of a function call during the actual execution of that function.
+Spies are used along with mocks in integration tests. This is because we want to peek into the properties of a function call during the actual execution of that function using spies.
 
 ## Spies
 Spies are the simplest part of Sinon, and other functionality builds on top of them.
