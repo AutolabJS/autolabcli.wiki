@@ -14,65 +14,17 @@ Sinon splits test-doubles into three types:
 * **Stubs**, which are like spies, but completely replace the function. This makes it possible to make a stubbed function do whatever you like — throw an exception, return a specific value, etc
 * **Mocks**, which are fake methods (like spies) with pre-programmed behavior (like stubs) as well as _pre-programmed expectations_.
 
-## Spies
-Spies are the simplest part of Sinon, and other functionality builds on top of them.
-The primary use for spies is to gather information about function calls. You can also use them to help verify things, such as whether a function was called or not and if the function has been called with right parameters. Sinon spies just watch over the method under test. The method executes with its original functionality.
+We use only mocks in _unit tests_. Both mocks and spies are used in _integration tests_. Stubs should be used only when we need to stub a function that is computationally intensive and would take a few seconds to compute.
 
-```Javascript
-const user = {
-  setName: function(name){
-    this.name = name;
-  }
-}
+# Unit Tests
 
-//Create a spy for the setName function
-const setNameSpy = sinon.spy(user, 'setName');
+Only Sinon mocks are used in unit tests. This is because we need the test doubles in unit tests to have pre-programmed behavior as well as pre-programmed expectations.
 
-//Now, any time we call the function, the spy logs information about it
-user.setName('Darth Vader');
-
-expect(setNameSpy).to.have.been.calledWith('Darth Vader'); //using sinon-chai
-
-//Important final step - remove the spy
-setNameSpy.restore();
-```
-## Stubs
-
-Stubs have all the functionality of spies, but instead of just spying on what a function does, a stub completely replaces it. In other words, when using a spy, the original function still runs, but when using a stub, it doesn’t.
-
-To create an anonymous stub -
-```Javascript
-const myStub = sinon.stub();
-```
-This anonymous function can be passed to another function which expects a callback function.
-
-Assume we have to stub _myMethod_ function of _myObj_. We can stub an existing function of an object -
-```Javascript
-const myStub = sinon.stub(myObj, 'myMethod');
-```
-This stubs the _myMethod_ function of _myObj_. This means that we can use myStub as a spy but during the execution of the test, the original function body is not executed.
-
-To call a fake function instead of an existing function -
-```Javascript
-const myStub = stub(myObj, 'myMethod').callsFake(myFakeMethod);
-```
-Here we are faking the _myMethod_ function of _myObj_ object with _myFakeMethod_. So, when the test runs, _myFakeMethod_ runs instead of _myMethod_ whenever its called.
-
-We can stub a function to return a particular value when called with certain arguments -
-```Javascript
-const addStub = sinon.stub(myObj, 'add').withArgs(1,2).returns(3);
-```
-This means that when _add()_ function of _myObj_ is called with arguments _1,2_, it should return _3_.
-
-To restore the stubbed functions - 
-```Javascript
-myStub.restore();
-```
 ## Mocks
 
 Mocks are fake methods (like spies) with pre-programmed behavior (like stubs) as well as _pre-programmed expectations_.
 
-They are primarily useful if you need to stub more than one function from a single object. If you only need to replace a single function, a stub is easier to use.
+They are primarily useful if you need to stub more than one function from a single object.
 
 To create a mock -
 ```Javascript
@@ -139,10 +91,10 @@ const sandbox = sinon.createSandbox();
 
 describe('myAPI.hello method', function () {
     
-    let logStub;
+    let mockConsole;
     beforeEach(function () {
         // stub out the `hello` method
-        logStub = sandbox.stub(console, 'log');
+        mockConsole = sandbox.mock(console);
     });
 
     afterEach(function () {
@@ -151,13 +103,75 @@ describe('myAPI.hello method', function () {
     });
 
     it('should be called once', function () {
+        mockConsole.expects('log').withExactArgs(3);
         printResult(1, 2);
-        helloStub.should.have.been.calledWithExactly(3);
+        mockConsole.verify();
     });
 });
 ```
+# Integration Tests
 
-### Note
+Spies are used along with mocks in integration tests. This is because we want to peek into the properties of a function call during the actual execution of that function.
+
+## Spies
+Spies are the simplest part of Sinon, and other functionality builds on top of them.
+The primary use for spies is to gather information about function calls. You can also use them to help verify things, such as whether a function was called or not and if the function has been called with right parameters. Sinon spies just watch over the method under test. The method executes with its original functionality.
+
+```Javascript
+const user = {
+  setName: function(name){
+    this.name = name;
+  }
+}
+
+//Create a spy for the setName function
+const setNameSpy = sinon.spy(user, 'setName');
+
+//Now, any time we call the function, the spy logs information about it
+user.setName('Darth Vader');
+
+expect(setNameSpy).to.have.been.calledWith('Darth Vader'); //using sinon-chai
+
+//Important final step - remove the spy
+setNameSpy.restore();
+```
+## Stubs
+
+Stubs should be avoided in the project. They should be used only when we need to stub a function that is computationally intensive and would take a few seconds to compute.
+
+Stubs have all the functionality of spies, but instead of just spying on what a function does, a stub completely replaces it. In other words, when using a spy, the original function still runs, but when using a stub, it doesn’t.
+
+To create an anonymous stub -
+```Javascript
+const myStub = sinon.stub();
+```
+This anonymous function can be passed to another function which expects a callback function.
+
+Assume we have to stub _myMethod_ function of _myObj_. We can stub an existing function of an object -
+```Javascript
+const myStub = sinon.stub(myObj, 'myMethod');
+```
+This stubs the _myMethod_ function of _myObj_. This means that we can use myStub as a spy but during the execution of the test, the original function body is not executed.
+
+To call a fake function instead of an existing function -
+```Javascript
+const myStub = stub(myObj, 'myMethod').callsFake(myFakeMethod);
+```
+Here we are faking the _myMethod_ function of _myObj_ object with _myFakeMethod_. So, when the test runs, _myFakeMethod_ runs instead of _myMethod_ whenever its called.
+
+We can stub a function to return a particular value when called with certain arguments -
+```Javascript
+const addStub = sinon.stub(myObj, 'add').withArgs(1,2).returns(3);
+```
+This means that when _add()_ function of _myObj_ is called with arguments _1,2_, it should return _3_.
+
+To restore the stubbed functions - 
+```Javascript
+myStub.restore();
+```
+
+
+## Note
 
 Please note that it is important to **restore** all the test doubles created using spy. This is because sinon creates a wrapper around the object, which remains throughout the scope of the object. This is particularly undesirable when we create test doubles for global objects.
 
