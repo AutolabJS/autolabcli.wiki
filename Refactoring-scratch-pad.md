@@ -64,6 +64,12 @@
 
 1. Exception handling for all commands.
 
+1. `autolab submit` command does not work properly under expected error conditions. [see issue #27](https://github.com/AutolabJS/autolabcli/issues/27).
+
+1. `autolab init` does not login properly when the password contains special characters. [see issue #32](https://github.com/AutolabJS/autolabcli/issues/32).
+
+1. 
+
 ### References ###
 
 1. [mastering cli apps](http://michaelbrooks.ca/deck/jsconf2013/#/)    
