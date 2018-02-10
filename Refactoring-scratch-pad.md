@@ -68,7 +68,9 @@
 
 1. `autolab init` does not login properly when the password contains special characters. [see issue #32](https://github.com/AutolabJS/autolabcli/issues/32).
 
-1. 
+1. `autolab submit` does not give a safe, meaningful prompt when users are not in the correct directory. We need to solve this problem.
+
+1. `autolab submit` also does not complain about invalid git configuration.[see issue #33](https://github.com/AutolabJS/autolabcli/issues/33).
 
 ### References ###
 
