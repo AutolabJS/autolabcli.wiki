@@ -11,3 +11,5 @@ Useful npm commands in the project:
 `npm run feature`
 
 
+### coverage Reports
+
