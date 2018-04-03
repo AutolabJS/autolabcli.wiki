@@ -7,6 +7,7 @@
 * [Submission Workflow](https://github.com/AutolabJS/autolabcli/wiki/Submission-Workflow)
 * [Proposed Module Structure](https://github.com/AutolabJS/autolabcli/wiki/AutolabcliNG)
 * [Refactoring Advice](https://github.com/AutolabJS/autolabcli/wiki/Refactoring-scratch-pad)
+* [Autolabcli Tests](https://github.com/AutolabJS/autolabcli/wiki/Autolabcli-tests)
 * [Testing in Javascript](https://github.com/AutolabJS/autolabcli/wiki/Testing-in-JavaScript)
     * [Introduction](https://github.com/AutolabJS/autolabcli/wiki/Testing-Introduction)
     * [Unit Tests](https://github.com/AutolabJS/autolabcli/wiki/Testing-Unit-Tests)
