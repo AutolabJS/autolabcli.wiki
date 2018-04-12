@@ -1,3 +1,11 @@
+### Autolabcli-ng
+1. On `autolabjs exit`, wipe out the gitlab credentials.
+1. Implement the following commands    
+    `autolabjs lab show all`    
+    `autolabjs lab show -c <category>`
+
+### Old List
+
 1. package (Module dependency) diagram for autolabcli application.
 
 1. Choose the ES2016 programming language style and constructs for new code.
