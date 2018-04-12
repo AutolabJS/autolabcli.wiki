@@ -1,8 +1,22 @@
 ### Autolabcli-ng
 1. On `autolabjs exit`, wipe out the gitlab credentials.
 1. Implement the following commands    
-    `autolabjs lab show all`    
-    `autolabjs lab show -c <category>`
+    `autolabjs labs`    
+    `autolabjs labs -c <category>`    
+    `autolabjs score -l <lab_name>`     
+    `autolabjs score -l <lab_name> -i <student_id>`    
+    `autolabjs servertime`    
+
+
+    `autolabjs show labs`    
+    `autolabjs show labs -c <category>`    
+    `autolabjs show score -l <lab_name>`     
+    `autolabjs show score -l <lab_name> -i <student_id>`    
+    `autolabjs show servertime`    
+    `autolabjs show prefs`    
+
+
+
 
 ### Old List
 
