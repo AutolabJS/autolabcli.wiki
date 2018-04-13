@@ -8,11 +8,11 @@
     `autolabjs servertime`    
 
 
-    `autolabjs show labs`    
-    `autolabjs show labs -c <category>`    
+    `autolabjs show labs` #show active labs only    
+    `autolabjs show labs -c <category>` #categories are: scheduled, active, late, expired, all    
     `autolabjs show score -l <lab_name>`     
     `autolabjs show score -l <lab_name> -i <student_id>`    
-    `autolabjs show servertime`    
+    `autolabjs show time`    
     `autolabjs show prefs`    
 
 
