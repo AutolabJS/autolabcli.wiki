@@ -6,12 +6,18 @@
     `autolabjs show score -l <lab_name>`     
     `autolabjs show score -l <lab_name> -i <student_id>`    
     `autolabjs show time`    
+    `autolabjs show status`    
+    
     `autolabjs eval bulk --list <student_list>`    
     `autolabjs lab create`    
     `autolabjs lab update`    
     `autolabjs lab delete`    
-    `autolabjs admin restart -s <service_name>`  # service names are: mainserver, loadbalancer, executionnode_#         
-    `autolabjs admin restart`         
+    `autolabjs admin restart -s <service_name>`      
+    `autolabjs admin stats -s <service_name>`      
+    `autolabjs admin logs -s <service_name>`      
+    `autolabjs admin install -f`      
+    `autolabjs admin uninstall`      
+    `autolabjs admin update`      
 
 
 
