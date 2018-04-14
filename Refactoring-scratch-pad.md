@@ -9,6 +9,7 @@
     `autolabjs show status`    
     
     `autolabjs eval bulk --list <student_list>`    
+    `autolabjs eval team --list <student_team_csv>`    
     `autolabjs lab create`    
     `autolabjs lab update`    
     `autolabjs lab delete`    
