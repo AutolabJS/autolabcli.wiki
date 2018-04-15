@@ -17,6 +17,7 @@
     `autolabjs admin stats -s <service_name>`      
     `autolabjs admin logs -s <service_name>`      
     `autolabjs admin install -f`      
+    `autolabjs admin install --check` #deployment checks      
     `autolabjs admin uninstall`      
     `autolabjs admin update`      
     `autolabjs admin docker pull`      
