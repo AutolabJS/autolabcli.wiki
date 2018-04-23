@@ -1,0 +1,1 @@
+Submission instructions for autolabjs-ng. Please see the [sample format](https://github.com/AutolabJS/autolabcli/wiki/Assignment-Submission-using-autolab-CLI).
