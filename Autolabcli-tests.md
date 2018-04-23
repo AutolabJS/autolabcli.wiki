@@ -17,9 +17,17 @@ This page details the steps to run the unit / integration / functional tests on 
 ```
 > CODECOV_TOKEN=<token> npm run post-integration
 ```
-* To run feature tests coverage-
+* Feature tests connect to the deployment server for testing. Hence it is important to have correct server preferences  before running the tests. The see the current preferences run - 
 ```
-> npm run feature
+autolabjs prefs show.
+```
+If the server preferences are not same as the deployment server, change the preferences using -
+```
+autolabjs prefs changeserver --host <host> --port <port>
+```
+Then feature tests can be run using -
+```
+> npm run feature 
 ```
 * To upload unit test coverage report-
 ```
