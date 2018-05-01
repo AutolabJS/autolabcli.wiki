@@ -56,3 +56,76 @@ initOutput.sendOutput({
 ```
 
 ## Prefs Command
+* The prefs input returns an event according to the arguments to the prefs command.
+    #### Main server changed
+    ```Javascript
+    {
+     name: 'server_changed',
+     details: {
+       host,
+       port,
+       type: 'ms',
+     },
+    }
+    ```
+    #### Gitlab server changed
+    ```Javascript
+    {
+     name: 'server_changed',
+     details: {
+       host,
+       type: 'gitlab',
+     },
+    }
+    ```
+* In case the input provided to change the server is invalid, appropriate events are returned.
+    #### Invalid host
+    ```Javascript
+    {
+     name: 'invalid_host',
+    }
+    ```
+    #### Invalid port
+    ```Javascript
+    {
+     name: 'invalid_port',
+    }
+    ```
+* When the input is to to show the stored prefs, the returned event is - 
+    ```Javascript
+    {
+     name: 'show_prefs',
+    }
+    ```
+
+## Eval Command
+* The controller of eval sends an event to the output to show that the evaluation has started after it receives the input from evalInput -
+    ```Javascript
+    {
+     name: 'eval_started',
+    }
+    ```
+* The eval controller then passes the input to the model along with a callback function. The model calls this callback function with one of the below events when it receives a response from the server. The controller forwards this event to the eval output.
+
+    #### Invalid submission
+    ```Javascript
+    {
+     name: 'invalid',
+    }
+    ```
+    #### ISubmission Pending
+    ```Javascript
+    {
+     name: 'submission_pending',
+    }
+    ```
+    #### Invalid host
+    ```Javascript
+    {
+     name: 'scores',
+     details: {
+       ...dataFromServer
+     }
+    }
+    ```
+    
