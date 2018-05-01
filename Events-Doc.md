@@ -45,3 +45,14 @@ initOutput.sendOutput({
 ```
 The above code uses the spread operator of ES6.
 
+
+## Exit Command
+
+* The controller of exit sends an event to the output when the model has successfully logged out -
+```Javascript
+initOutput.sendOutput({
+    name: 'logout_success'
+});
+```
+
+## Prefs Command
