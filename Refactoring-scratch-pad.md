@@ -10,7 +10,7 @@
 
 1. Generate proper error conditions. [see issue #27](https://github.com/AutolabJS/autolabcli/issues/27).
 
-1. `autolab init` must handle the password contains special characters. [see issue #32](https://github.com/AutolabJS/autolabcli/issues/32).
+1. `autolab init` must handle the password containing special characters. [see issue #32](https://github.com/AutolabJS/autolabcli/issues/32).
 
 1. [nodegit](http://www.nodegit.org) is a node.js compatible wrapper for [libgit2](https://libgit2.github.com/). We can use this library to integrate git functionality into autolabjs.
 
