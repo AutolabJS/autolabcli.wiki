@@ -2,7 +2,7 @@
 
 1. package (Module dependency) diagram for autolabcli application.
 
-1. Debug messages sent to log manager by [Winston logger](https://github.com/winstonjs/winston). Caporal already has winston embedded in it. Make use of it.
+1. Debug messages sent to log manager by [Winston logger](https://github.com/winstonjs/winston).
 
 1. ~~Filter sensitive output from stdout and stderr of console.~~
 
