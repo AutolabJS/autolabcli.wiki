@@ -17,6 +17,12 @@
 1. Exception handling for all commands.
 
 1. Implement the following commands      
+    `autolabjs eval bulk --list <student_list>`    
+
+    `autolabjs lab create`    
+    `autolabjs lab update`    
+    `autolabjs lab delete`    
+
     `autolabjs show labs` #show active labs only    
     `autolabjs show labs -c <category>` #categories are: scheduled, active, late, expired, all    
     `autolabjs show score -l <lab_name>`     
@@ -24,11 +30,7 @@
     `autolabjs show time`    
     `autolabjs show status`    
     
-    `autolabjs eval bulk --list <student_list>`    
     `autolabjs eval team --list <student_team_csv>`    
-    `autolabjs lab create`    
-    `autolabjs lab update`    
-    `autolabjs lab delete`    
     `autolabjs admin restart -s <service_name>`      
     `autolabjs admin stats -s <service_name>`      
     `autolabjs admin logs -s <service_name>`      
