@@ -1,6 +1,6 @@
 ### Autolabcli-ng
 
-1. package (Module dependency) diagram for autolabcli application.
+1. package (Module dependency) diagram for autolabcli application. Update on [this](https://github.com/AutolabJS/autolabcli/wiki/AutolabcliNG) page.
 
 1. Debug messages sent to log manager by [Winston logger](https://github.com/winstonjs/winston).
 
