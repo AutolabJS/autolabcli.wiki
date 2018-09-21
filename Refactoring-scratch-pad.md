@@ -8,7 +8,7 @@
 
 1. Exception handling for all commands.
 
-1. Generate proper error conditions. [see issue #27](https://github.com/AutolabJS/autolabcli/issues/27).
+1. ~~Generate proper error conditions. [see issue #27](https://github.com/AutolabJS/autolabcli/issues/27).~~
 
 1. `autolab init` must handle the password containing special characters. [see issue #32](https://github.com/AutolabJS/autolabcli/issues/32).
 
