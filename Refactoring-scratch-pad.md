@@ -12,10 +12,6 @@
 
 1. Sequence diagram for autolabcli application. Update on [this](https://github.com/AutolabJS/autolabcli/wiki/Call-graphs-autolabcli-ng) page.
 
-1. [nodegit](http://www.nodegit.org) is a node.js compatible wrapper for [libgit2](https://libgit2.github.com/). We can use this library to integrate git functionality into autolabjs.
-
-1. Exception handling for all commands.
-
 1. Implement the following commands      
     `autolabjs eval bulk --list <student_list>`    
 
@@ -42,6 +38,10 @@
     `autolabjs admin docker load`      
     `autolabjs admin docker pull`      
     `autolabjs admin docker build -c <component_name>`      
+
+1. [nodegit](http://www.nodegit.org) is a node.js compatible wrapper for [libgit2](https://libgit2.github.com/). We can use this library to integrate git functionality into autolabjs.
+
+1. Exception handling for all commands.
 
 
 
