@@ -4,7 +4,7 @@
 
 1. Debug messages sent to log manager by [Winston logger](https://github.com/winstonjs/winston). Caporal already has winston embedded in it. Make use of it.
 
-1. Filter sensitive output from stdout and stderr of console.
+1. ~~Filter sensitive output from stdout and stderr of console.~~
 
 1. Exception handling for all commands.
 
