@@ -1,18 +1,20 @@
 ### Autolabcli-ng
 
-1. package (Module dependency) diagram for autolabcli application. Update on [this](https://github.com/AutolabJS/autolabcli/wiki/AutolabcliNG) page.
-
-1. Debug messages sent to log manager by [Winston logger](https://github.com/winstonjs/winston).
-
 1. ~~Filter sensitive output from stdout and stderr of console.~~
-
-1. Exception handling for all commands.
 
 1. ~~Generate proper error conditions. [see issue #27](https://github.com/AutolabJS/autolabcli/issues/27).~~
 
+1. Debug messages sent to log manager by [Winston logger](https://github.com/winstonjs/winston).
+
 1. `autolabjs init` must handle the password containing special characters. [see issue #32](https://github.com/AutolabJS/autolabcli/issues/32).
 
+1. package (Module dependency) diagram for autolabcli application. Update on [this](https://github.com/AutolabJS/autolabcli/wiki/AutolabcliNG) page.
+
+1. Sequence diagram for autolabcli application. Update on [this](https://github.com/AutolabJS/autolabcli/wiki/Call-graphs-autolabcli-ng) page.
+
 1. [nodegit](http://www.nodegit.org) is a node.js compatible wrapper for [libgit2](https://libgit2.github.com/). We can use this library to integrate git functionality into autolabjs.
+
+1. Exception handling for all commands.
 
 1. Implement the following commands      
     `autolabjs show labs` #show active labs only    
