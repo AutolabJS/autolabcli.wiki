@@ -109,7 +109,7 @@ Used for changing and viewing gitlab or cli preferences.
 
 [[images/sequence-diagrams/autolabcli-ng/prefs.png]]
 
-<details><summary>PlantUML code for evaluation</summary>
+<details><summary>PlantUML code for preferences</summary>
 <pre>
 @startuml
 Actor user
