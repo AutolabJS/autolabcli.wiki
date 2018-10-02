@@ -1,13 +1,14 @@
 ### User Docs
-* [User Manual](https://github.com/AutolabJS/autolabcli/wiki/User-Manual)
-
+* Autolabcli v1.0.0 Docs
+    * [User Manual](https://github.com/AutolabJS/autolabcli/wiki/v1.0.0-User-Manual)
+    * [FAQ](https://github.com/AutolabJS/autolabcli/wiki/v1.0.0-FAQs)
 
 ### Developer Docs
 * [Submission Workflow](https://github.com/AutolabJS/autolabcli/wiki/Submission-Workflow)
 * [Refactoring Advice](https://github.com/AutolabJS/autolabcli/wiki/Refactoring-scratch-pad)
+* [Feature Development](https://github.com/AutolabJS/autolabcli/wiki/Feature-Development)
 * [Autolabcli Tests](https://github.com/AutolabJS/autolabcli/wiki/Autolabcli-tests)
 * [Events Doc](https://github.com/AutolabJS/autolabcli/wiki/Events-Doc)
-* [Project Structure](https://github.com/AutolabJS/autolabcli/wiki/Project-Structure)
 * UML
     * [Module Structure](https://github.com/AutolabJS/autolabcli/wiki/Module-Structure)
     * [Sequence Diagrams](https://github.com/AutolabJS/autolabcli/wiki/Call-Graphs-(autolabcli-NG))
