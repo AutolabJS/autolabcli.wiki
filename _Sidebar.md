@@ -7,8 +7,9 @@
 * [Refactoring Advice](https://github.com/AutolabJS/autolabcli/wiki/Refactoring-scratch-pad)
 * [Autolabcli Tests](https://github.com/AutolabJS/autolabcli/wiki/Autolabcli-tests)
 * [Events Doc](https://github.com/AutolabJS/autolabcli/wiki/Events-Doc)
+* [Project Structure](https://github.com/AutolabJS/autolabcli/wiki/Project-Structure)
 * UML
-    * [Proposed Module Structure](https://github.com/AutolabJS/autolabcli/wiki/AutolabcliNG)
+    * [Module Structure](https://github.com/AutolabJS/autolabcli/wiki/Module-Structure)
     * [Sequence Diagrams](https://github.com/AutolabJS/autolabcli/wiki/Call-Graphs-(autolabcli-NG))
 * [Testing in Javascript](https://github.com/AutolabJS/autolabcli/wiki/Testing-in-JavaScript)
     * [Introduction](https://github.com/AutolabJS/autolabcli/wiki/Testing-Introduction)
