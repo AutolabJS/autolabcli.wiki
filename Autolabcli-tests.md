@@ -29,7 +29,7 @@ Then feature tests can be run using -
 ```
 > npm run feature 
 ```
-* To upload unit test coverage report-
+* To upload feature test coverage report-
 ```
 > CODECOV_TOKEN=<token> npm run post-feature
 ```
