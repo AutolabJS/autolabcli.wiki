@@ -12,16 +12,16 @@
 
 1. `autolabjs init` must handle the password containing special characters. [see issue #32](https://github.com/AutolabJS/autolabcli/issues/32).
 
-1. Implement the following commands      
-    `autolabjs init admin --ms`       #logs into the main server as admin    
+1. Implement the following commands for admin of autolab servers (for now main server, but autolabcli need not concern itself with the name of the autolabjs component it is interacting with.     
+    `autolabjs init admin --ms`    
 
-    # The next four commands are to be enabled only for main server admin
     `autolabjs eval bulk --list <student_list>`    
 
     `autolabjs lab create`    
     `autolabjs lab update`    
     `autolabjs lab delete`    
 
+1. Implement the following commands      
     `autolabjs show labs` #show active labs only    
     `autolabjs show labs -c <category>` #categories are: scheduled, active, late, expired, all    
     `autolabjs show score -l <lab_name>`     
