@@ -13,6 +13,9 @@
 1. `autolabjs init` must handle the password containing special characters. [see issue #32](https://github.com/AutolabJS/autolabcli/issues/32).
 
 1. Implement the following commands      
+    `autolabjs init admin --ms`       #logs into the main server as admin    
+
+    # The next four commands are to be enabled only for main server admin
     `autolabjs eval bulk --list <student_list>`    
 
     `autolabjs lab create`    
@@ -44,6 +47,7 @@
     `autolabjs admin docker pull`      
     `autolabjs admin docker build -c <component_name>`      
 
+    `autolabjs init admin --gitlab`   #logs into the gitlab as admin    
 
 
 ### References ###
