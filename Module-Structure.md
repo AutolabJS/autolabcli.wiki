@@ -3,7 +3,7 @@
 
 [[images/module-structure.png]]
 
-<details><summary>PlantUML code for initialization</summary>
+<details><summary>PlantUML code for module diagram</summary>
 <pre>
 @startuml
 namespace lib{
