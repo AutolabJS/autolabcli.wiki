@@ -1,5 +1,5 @@
 
-### Proposed Module Structure ###
+### Current Module Structure ###
 
 [[images/module-structure.png]]
 
