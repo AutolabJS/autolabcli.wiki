@@ -15,6 +15,8 @@ commander.js - most-popular CLI framework in node.js [website](https://github.co
 ## Documentation ##
 JSDoc - [home](http://usejsdoc.org/), [tutorial](https://dzone.com/articles/introduction-jsdoc)
 [tutorial on require module](https://medium.freecodecamp.org/requiring-modules-in-node-js-everything-you-need-to-know-e7fbd119be8)    
+UML diagrams - [plantUML](http://plantuml.com/), [online demo](http://www.plantuml.com/plantuml)    
+module dependency diagrams using [madge](https://github.com/pahen/madge) and [graphviz](https://graphviz.gitlab.io/)    
 
 ## Node.js and JS resources ##
 [helpful Node.js articles](https://medium.freecodecamp.org/@samerbuna)    
