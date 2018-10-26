@@ -12,9 +12,9 @@
 
 1. package (Module dependency) diagram for autolabcli application. Update on [this](https://github.com/AutolabJS/autolabcli/wiki/AutolabcliNG) page.
 
-1. Update feature tests based on the logger module.
+1. Refactor long unit and integration tests.
 
-1. Refactor long unit tests.
+1. Update feature tests based on the logger module.
 
 1. Implement the following commands for admin of autolab servers (for now main server, but autolabcli need not concern itself with the name of the autolabjs component it is interacting with.     
     `autolabjs init admin --ms`    
