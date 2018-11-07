@@ -14,6 +14,8 @@
 
 1. Refactor long unit and integration tests.
 
+1. Add / move validation to controllers.
+
 1. Update feature tests based on the logger module.
 
 1. Implement the following commands for admin of autolab servers (for now main server, but autolabcli need not concern itself with the name of the autolabjs component it is interacting with.     
