@@ -18,6 +18,8 @@
 
 1. Update feature tests based on the logger module.
 
+1. Refactoring of socket.io into a wrapper module with timeouts for all socket events and also a list of allowed events for each socket event.
+
 1. Implement the following commands for admin of autolab servers (for now main server, but autolabcli need not concern itself with the name of the autolabjs component it is interacting with.     
     `autolabjs eval bulk --list <student_list>`    
 
