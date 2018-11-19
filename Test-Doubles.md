@@ -146,7 +146,9 @@ More about sinon and mock-socket is covered in their respective section.
 Please note that we use only mocks in _unit tests_. Both mocks and spies are used in _integration tests_. Stubs should be used only when we need to stub a function that is computationally intensive and would take a few seconds to compute. This is because we need the test doubles in unit tests to have pre-programmed behavior as well as pre-programmed expectations. Spies are used along with mocks in integration tests. This is because we want to peek into the properties of a function call during the actual execution of that function using spies.
 
 ### Note:
-Ideally, to mock the output provided by `console.log()`, sinon mocks must be used. But, it is observed that doing so produces erratic behavior. Hence the `log()` function of console is stubbed out using sinon stub. This is the only place where stubs are used in unit tests. An example of how to do so is present in the stubs section of the sinon page.
+
+1. Ideally, to mock the output provided by `console.log()`, sinon mocks must be used. But, it is observed that doing so produces erratic behavior. Hence the `log()` function of console is stubbed out using sinon stubs. This is the only place where stubs are used in unit tests. An example of how to do so is present in the stubs section of the sinon page.
+1. The unit tests for the controllers stub the logger dependency instead of mocking them because of the erratic behavior of `caporal`, upon mocking of the logger, when it binds to the logger.
 
 ## References
 1. Ch 11: Using Test Doubles, xUnit Test Patterns, Gerard Meszaros, Addison-Wesley, 2007.
