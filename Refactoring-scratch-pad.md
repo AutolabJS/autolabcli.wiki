@@ -12,7 +12,7 @@
 
 1. ~~package (Module dependency) diagram for autolabcli application. Update on [this](https://github.com/AutolabJS/autolabcli/wiki/AutolabcliNG) page.~~
 
-1. Refactor long unit and integration tests.
+1. ~~Refactor long unit and integration tests.~~
 
 1. Add / move validation to controllers.
 
