@@ -11,6 +11,7 @@ commander.js - most-popular CLI framework in node.js [website](https://github.co
 [inquirer.js](https://github.com/SBoudrias/Inquirer.js/) - a node.js library for creating interactive CLI    
 [abbrev-js](https://github.com/isaacs/abbrev-js) - provide abbreviation of terms for CLI tools    
 [isomorphic-git](https://github.com/isomorphic-git/isomorphic-git) - pure JS implementation of git for node and browsers     
+[bat](https://github.com/sharkdp/bat) - a sophisticated cat command; can be used for display of long outputs
 
 ## Documentation ##
 JSDoc - [home](http://usejsdoc.org/), [tutorial](https://dzone.com/articles/introduction-jsdoc)
