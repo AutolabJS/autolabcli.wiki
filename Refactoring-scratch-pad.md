@@ -37,7 +37,7 @@
     `autolabjs show time`    
     `autolabjs show status`    
 
-1. [nodegit](http://www.nodegit.org) is a node.js compatible wrapper for [libgit2](https://libgit2.github.com/). We can use this library to integrate git functionality into autolabjs.
+1. [isomorphic-git](https://github.com/isomorphic-git/isomorphic-git) seems like an ES2017 compatible, well-written and documented git library. Another possibility is [nodegit](http://www.nodegit.org). [nodegit](http://www.nodegit.org) is a node.js compatible wrapper for [libgit2](https://libgit2.github.com/). We can use one of these two libraries to integrate git functionality into autolabjs.
 
 1. Exception handling for all commands.
 
