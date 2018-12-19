@@ -18,7 +18,7 @@
 
 1. Update feature tests based on the logger module.
 
-1. Extend eval command to show the evaluation log
+1. Extend eval command to show the evaluation log.    
     `autolabjs eval [-l <lab_name> --lang <language>]`    
    The evaluation log can also be saved as `username_labname_language_eval.log` along side other log files. Since the evaluation logs are going to be long, we can ask the user before displaying the logs.
 
