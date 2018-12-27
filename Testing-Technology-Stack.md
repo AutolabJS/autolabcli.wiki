@@ -7,7 +7,7 @@ Choice of testing libraries for the project:
 | assertions library | [chai](http://chaijs.com/) |
 | test doubles | [sinon](http://sinonjs.org/), [mock-socket](https://github.com/thoov/mock-socket), [nock](https://github.com/node-nock/nock), [json-server](https://github.com/typicode/json-server) |
 | code coverage tool in travis | [istanbul](https://github.com/gotwarlost/istanbul) |
-| headless browser-based testing | nightmare.js |
+| headless browser-based testing | [puppeteer](https://github.com/GoogleChrome/puppeteer), nightmare.js |
 | (to be used with mocha and chai for functional tests) |  |
 | high-level selenium-driver with own assertions | nightwatch.js |
 | (easy to use; to be used with mocha for functional tests) |  |
