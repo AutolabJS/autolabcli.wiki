@@ -24,6 +24,7 @@
     * [Sinon](https://github.com/AutolabJS/autolabcli/wiki/Testing-Sinon)
     * [Test Doubles](https://github.com/AutolabJS/autolabcli/wiki/Test-Doubles)
 * [Libraries](https://github.com/AutolabJS/autolabcli/wiki/Notes-on-Libraries)
+* [Debug Techniques](https://github.com/AutolabJS/autolabcli/wiki/Debug-Techniques)
 
 ### Miscellaneous
 * Autolabcli v0.1.1 Docs
