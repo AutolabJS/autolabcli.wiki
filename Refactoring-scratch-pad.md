@@ -47,19 +47,6 @@
 
 1. Implement the following commands      
     `autolabjs eval team --list <student_team_csv>`    
-    `autolabjs admin restart -s <service_name>`      
-    `autolabjs admin stats -s <service_name>`      
-    `autolabjs admin logs -s <service_name>`      
-    `autolabjs admin install -f`      
-    `autolabjs admin install --check` #deployment checks      
-    `autolabjs admin uninstall`      
-    `autolabjs admin update`      
-    `autolabjs admin docker pull`      
-    `autolabjs admin docker load`      
-    `autolabjs admin docker pull`      
-    `autolabjs admin docker build -c <component_name>`      
-
-    `autolabjs init admin --gitlab`   #logs into the gitlab as admin    
 
 
 ### References ###
