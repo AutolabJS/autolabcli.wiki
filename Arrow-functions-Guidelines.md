@@ -1,4 +1,4 @@
 # TL;DR
 An arrow function expression has a shorter syntax than a function expression and does not have its own this, arguments, super, or new.target. These function expressions are best suited for non-method functions, and they cannot be used as constructors.
 
-Hence, we use the named functions where is explict need for function specific `this` or `prototypical this`, i.e. for objects. In the project we use them in the `tests`, and in [eval.js](https://github.com/AutolabJS/autolabcli/blob/d6de73c6449ae4d17927c34a2b0a02e43f7ce41c/lib/model/eval.js#L9) where this is explicit need for the prototypical this. 
+Hence, we use the named functions where is explict need for function specific `this` or `prototypical this`, i.e. for objects. In the project we use them in the tests, and in [eval.js](https://github.com/AutolabJS/autolabcli/blob/d6de73c6449ae4d17927c34a2b0a02e43f7ce41c/lib/model/eval.js#L9) where this is explicit need for the prototypical this. 
