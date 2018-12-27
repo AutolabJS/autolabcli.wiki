@@ -9,9 +9,16 @@ commander.js - most-popular CLI framework in node.js [website](https://github.co
 [node-config](https://github.com/lorenwest/node-config) - node.js configuration library    
 [Crypto-js](https://github.com/brix/crypto-js) - crypto library.    
 [inquirer.js](https://github.com/SBoudrias/Inquirer.js/) - a node.js library for creating interactive CLI    
+[enquirer](https://github.com/enquirer/enquirer) - a much better version of inquirer; need to migrate to this in the long run.
+   * [AutoComplete prompt](https://github.com/enquirer/enquirer#autocomplete-prompt) for user input on evaluation form.
+   * [Snippet prompt](https://github.com/enquirer/enquirer#snippet-prompt) for lab modification and creation.
+   * The developers are planning to support Date type soon. If it happens, that would be a huge bonus for lab management.
+
 [abbrev-js](https://github.com/isaacs/abbrev-js) - provide abbreviation of terms for CLI tools    
 [isomorphic-git](https://github.com/isomorphic-git/isomorphic-git) - pure JS implementation of git for node and browsers     
-[bat](https://github.com/sharkdp/bat) - a sophisticated cat command; can be used for display of long outputs
+[bat](https://github.com/sharkdp/bat) - a sophisticated cat command; can be used for display of long outputs    
+[signale](https://github.com/klaussinani/signale) - an interactive logger    
+
 
 ## Documentation ##
 JSDoc - [home](http://usejsdoc.org/), [tutorial](https://dzone.com/articles/introduction-jsdoc)
