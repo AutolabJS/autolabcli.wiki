@@ -14,7 +14,7 @@
 
 1. ~~Refactor long unit and integration tests.~~
 
-1. Add / move validation to controllers.
+1. ~~Add / move validation to controllers.~~
 
 1. Update feature tests based on the logger module.
 
