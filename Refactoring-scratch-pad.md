@@ -27,8 +27,6 @@
 1. Implement the following commands for admin of autolab servers (for now main server, but autolabcli need not concern itself with the name of the autolabjs component it is interacting with.     
     `autolabjs eval bulk --list <student_list>`    
 
-    `autolabjs init admin --ms`    
-
     `autolabjs lab create`    
     `autolabjs lab update`    
     `autolabjs lab delete`    
