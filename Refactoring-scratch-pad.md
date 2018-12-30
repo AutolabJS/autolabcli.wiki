@@ -22,13 +22,6 @@
     `autolabjs eval [-l <lab_name> --lang <language>]`    
    The evaluation log can also be saved as `username_labname_language_eval.log` along side other log files. Since the evaluation logs are going to be long, we can ask the user before displaying the logs. Optionally, the logs can be displayed using `exec("cat username_labname_language_eval.log | less")`.
 
-1. Implement the following commands for admin of autolab servers (for now main server, but autolabcli need not concern itself with the name of the autolabjs component it is interacting with.     
-    `autolabjs eval bulk --list <student_list>`    
-
-    `autolabjs lab create`    
-    `autolabjs lab update`    
-    `autolabjs lab delete`    
-
 1. Implement the following commands      
     `autolabjs show labs` #show active labs only    
     `autolabjs show labs -c <category>` #categories are: scheduled, active, late, expired, all    
@@ -36,6 +29,13 @@
     `autolabjs show score -l <lab_name> -i <student_id>`    
     `autolabjs show time`    
     `autolabjs show status`    
+
+1. Implement the following commands for admin of autolab servers (for now main server, but autolabcli need not concern itself with the name of the autolabjs component it is interacting with.     
+    `autolabjs eval bulk --list <student_list>`    
+
+    `autolabjs lab create`    
+    `autolabjs lab update`    
+    `autolabjs lab delete`    
 
 1. Refactoring of socket.io into a wrapper module with timeouts for all socket events and also a list of allowed events for each socket event.
 
