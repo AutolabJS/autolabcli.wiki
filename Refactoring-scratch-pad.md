@@ -22,8 +22,6 @@
     `autolabjs eval [-l <lab_name> --lang <language>]`    
    The evaluation log can also be saved as `username_labname_language_eval.log` along side other log files. Since the evaluation logs are going to be long, we can ask the user before displaying the logs. Optionally, the logs can be displayed using `exec("cat username_labname_language_eval.log | less")`.
 
-1. Refactoring of socket.io into a wrapper module with timeouts for all socket events and also a list of allowed events for each socket event.
-
 1. Implement the following commands for admin of autolab servers (for now main server, but autolabcli need not concern itself with the name of the autolabjs component it is interacting with.     
     `autolabjs eval bulk --list <student_list>`    
 
@@ -38,6 +36,8 @@
     `autolabjs show score -l <lab_name> -i <student_id>`    
     `autolabjs show time`    
     `autolabjs show status`    
+
+1. Refactoring of socket.io into a wrapper module with timeouts for all socket events and also a list of allowed events for each socket event.
 
 1. [isomorphic-git](https://github.com/isomorphic-git/isomorphic-git) seems like an ES2017 compatible, well-written and documented git library. Another possibility is [nodegit](http://www.nodegit.org). [nodegit](http://www.nodegit.org) is a node.js compatible wrapper for [libgit2](https://libgit2.github.com/). We can use one of these two libraries to integrate git functionality into autolabjs.
 
