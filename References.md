@@ -18,6 +18,7 @@ commander.js - most-popular CLI framework in node.js [website](https://github.co
 [isomorphic-git](https://github.com/isomorphic-git/isomorphic-git) - pure JS implementation of git for node and browsers     
 [bat](https://github.com/sharkdp/bat) - a sophisticated cat command; can be used for display of long outputs    
 [signale](https://github.com/klaussinani/signale) - an interactive logger    
+[taskbook](https://github.com/klaussinani/taskbook) uses [signale](https://github.com/klaussinani/signale) and chalk for interactive terminal task boards; we might learn from taskbook's use of signale to show case evaluation results.    
 [randomatic](https://www.npmjs.com/package/randomatic) - produce random passwords: can be used for creating new user accounts on GitLab.    
 
 
