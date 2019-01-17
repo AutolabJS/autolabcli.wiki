@@ -18,10 +18,6 @@
 
 1. Update feature tests based on the logger module.
 
-1. Extend eval command to show the evaluation log.    
-    `autolabjs eval [-l <lab_name> --lang <language>]`    
-   The evaluation log can also be saved as `username_labname_language_eval.log` along side other log files. Since the evaluation logs are going to be long, we can ask the user before displaying the logs. Optionally, the logs can be displayed using `exec("cat username_labname_language_eval.log | less")`.
-
 1. Implement the following commands      
     `autolabjs show labs` #show active labs only    
     `autolabjs show labs -c <category>` #categories are: scheduled, active, late, expired, all    
@@ -36,6 +32,10 @@
     `autolabjs lab create`    
     `autolabjs lab update`    
     `autolabjs lab delete`    
+
+1. Extend eval command to show the evaluation log.    
+    `autolabjs eval [-l <lab_name> --lang <language>]`    
+   The evaluation log can also be saved as `username_labname_language_eval.log` along side other log files. Since the evaluation logs are going to be long, we can ask the user before displaying the logs. Optionally, the logs can be displayed using `exec("cat username_labname_language_eval.log | less")`.
 
 1. Refactoring of socket.io into a wrapper module with timeouts for all socket events and also a list of allowed events for each socket event.
 
