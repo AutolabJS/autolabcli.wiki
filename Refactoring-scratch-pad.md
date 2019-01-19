@@ -19,12 +19,12 @@
 1. Update feature tests based on the logger module.
 
 1. Implement the following commands      
-    `autolabjs show labs` #show active labs only    
-    `autolabjs show labs -c <category>` #categories are: scheduled, active, late, expired, all    
+    `autolabjs show status`    
     `autolabjs show score -l <lab_name>`     
     `autolabjs show score -l <lab_name> -i <student_id>`    
     `autolabjs show time`    
-    `autolabjs show status`    
+    `autolabjs show labs` #show active labs only    
+    `autolabjs show labs -c <category>` #categories are: scheduled, active, late, expired, all    
 
 1. Implement the following commands for admin of autolab servers (for now main server, but autolabcli need not concern itself with the name of the autolabjs component it is interacting with.     
     `autolabjs eval bulk --list <student_list>`    
