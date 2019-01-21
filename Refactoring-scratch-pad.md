@@ -46,6 +46,11 @@
 1. Implement the following commands      
     `autolabjs eval team --list <student_team_csv>`    
 
+1. **Refactoring of views**    
+   * interface-level (object-level) compatibility between the views
+   * dependency injection of view into controller
+       * Right number of view objects -- not one global view, or not too many small view objects
+   * Application working both as a standalone cli and also as a library-level dependency
 
 ### References ###
 
