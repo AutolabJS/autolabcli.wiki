@@ -13,3 +13,6 @@ To map these concepts to Autolabcli, we have the following.
 * lib/controller + lib/view ---> user interface
 
 We have written use cases without having a coherent domain model. So if we look closely, we will find repetitive functionality among different use cases. So creating a coherent domain model will remove repetitive code from `lib/model`.
+
+### Random Ideas
+We can also use Inversion of Control frameworks like [electrolyte](https://github.com/jaredhanson/electrolyte) or [scatter](https://github.com/mariocasciaro/scatter) or [intravenous](http://www.royjacobs.org/intravenous/). But, IoC is not a favorite pattern among JS community, especially since JS is a dynamic language.
