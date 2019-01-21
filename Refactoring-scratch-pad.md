@@ -41,7 +41,10 @@
 
 1. [isomorphic-git](https://github.com/isomorphic-git/isomorphic-git) seems like an ES2017 compatible, well-written and documented git library. Another possibility is [nodegit](http://www.nodegit.org). [nodegit](http://www.nodegit.org) is a node.js compatible wrapper for [libgit2](https://libgit2.github.com/). We can use one of these two libraries to integrate git functionality into autolabjs.
 
-1. Exception handling for all commands.
+1. Exception handling for * interface-level (object-level) compatibility between the views
+* dependency injection of view into controller
+   * Right number of view objects -- not one global view, or not too many small view objects
+* Application working both as a standalone cli and also as a library-level dependencyall commands.
 
 1. Implement the following commands      
     `autolabjs eval team --list <student_team_csv>`    
