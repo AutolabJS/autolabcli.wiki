@@ -55,6 +55,8 @@
        * Right number of view objects -- not one global view, or not too many small view objects
    * Application working both as a standalone cli and also as a library-level dependency
 
+
+
 ### References ###
 
 1. [mastering cli apps](http://michaelbrooks.ca/deck/jsconf2013/#/)    
