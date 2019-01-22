@@ -5,13 +5,12 @@
 
 ### Developer Docs
 * [Submission Workflow](https://github.com/AutolabJS/autolabcli/wiki/Submission-Workflow)
+* [Architecture](https://github.com/AutolabJS/autolabcli/wiki/Architecture)
 * [Refactoring Advice](https://github.com/AutolabJS/autolabcli/wiki/Refactoring-scratch-pad)
 * [Feature Development](https://github.com/AutolabJS/autolabcli/wiki/Feature-Development)
 * [Autolabcli Tests](https://github.com/AutolabJS/autolabcli/wiki/Autolabcli-tests)
 * [Events Doc](https://github.com/AutolabJS/autolabcli/wiki/Events-Doc)
-* UML
-    * [Module Structure](https://github.com/AutolabJS/autolabcli/wiki/Module-Structure)
-    * [Sequence Diagrams](https://github.com/AutolabJS/autolabcli/wiki/Call-Graphs-(autolabcli-NG))
+* [Sequence Diagrams](https://github.com/AutolabJS/autolabcli/wiki/Call-Graphs-(autolabcli-NG))
 * [Testing in Javascript](https://github.com/AutolabJS/autolabcli/wiki/Testing-in-JavaScript)
     * [Introduction](https://github.com/AutolabJS/autolabcli/wiki/Testing-Introduction)
     * [Unit Tests](https://github.com/AutolabJS/autolabcli/wiki/Testing-Unit-Tests)
