@@ -19,6 +19,22 @@ To map these concepts to Autolabcli, we have the following.
 
 We have written use cases without having a coherent domain model. So if we look closely, we will find repetitive functionality among different use cases. So creating a coherent domain model will remove repetitive code from `lib/model`.
 
+We can apply the following refactoring.
+* data source layer ---> connection mgmt to AutolabJS server; location to be decided
+* model ---> lib/model (functions that are domain specific and useful across use cases)
+* service / use cases ---> lib/controllers (view agnostic; the present lib/model code comes here)
+* user interface
+   * cli/
+       * controller/ (present lib/controller moves here)
+       * view/
+          * default/ (present lib/cli/input and lib/cli/output move here)
+             * input/  (ultimately to be merged as a single view per command)
+             * output/
+          * fancy/   (new theme with different dependencies)
+   * www
+      * structure to be decided based on framework chosen
+
+
 Clear answers to our questions on architectural layering will come from reading the book: Eric Evans, Domain Driven Design.
 
 
