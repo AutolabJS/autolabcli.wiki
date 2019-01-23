@@ -48,6 +48,8 @@
 
 1. Exception handling for all commands
 
+1. Change from CommonJS modules to [ES6 modules](http://exploringjs.com/es6/ch_modules.html) with the help of [esm](https://github.com/standard-things/esm). For a project that utilizes ES6 modules well, see [moment](https://github.com/moment/moment/tree/develop/src). Also see a [tutorial](https://medium.com/computed-comparisons/commonjs-vs-amd-vs-requirejs-vs-es6-modules-2e814b114a0b).
+
 1. Application working both as a standalone cli and also as a library-level dependency
 
 1. Implement the following commands      
