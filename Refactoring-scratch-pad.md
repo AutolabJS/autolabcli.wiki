@@ -28,7 +28,7 @@
        * Right number of view objects -- not one global view, or not too many small view objects
 
 1. Exception handling for all commands
-   * validation of JSON files (prefs, labs, course etc) using validator.
+   * validation of JSON files (prefs, labs, course etc) using validator. We can also use [joi](https://github.com/hapijs/joi) which only does JSON validation, but that's adding one more dependency along with the existing generic  [validator](https://www.npmjs.com/package/validator).
 
 1. Change from CommonJS modules to [ES6 modules](http://exploringjs.com/es6/ch_modules.html) with the help of [esm](https://github.com/standard-things/esm). For a project that utilizes ES6 modules well, see [moment](https://github.com/moment/moment/tree/develop/src). Also see a [tutorial](https://medium.com/computed-comparisons/commonjs-vs-amd-vs-requirejs-vs-es6-modules-2e814b114a0b).
 
