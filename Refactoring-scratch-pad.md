@@ -41,6 +41,8 @@
 1. Implement the following commands      
     `autolabjs eval team --list <student_team_csv>`    
 
+1. Piggyback on [executionnodes](https://github.com/AutolabJS/executionnodes) to offer an unofficial, local execution of test cases. For this to work, we need a potentially encrypted instructor solutions that can be uploaded on course website and downloaded by the students.    
+   If we are able to do this, the load on the AutolabJS server system goes down significantly.
 
 ### Completed Features
 1. Filter sensitive output from stdout and stderr of console.
