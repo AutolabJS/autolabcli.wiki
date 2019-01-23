@@ -1,20 +1,4 @@
-### Autolabcli-ng
-
-1. ~~Filter sensitive output from stdout and stderr of console.~~
-
-1. ~~Generate proper error conditions. [see issue #27](https://github.com/AutolabJS/autolabcli/issues/27).~~
-
-1. ~~Sequence diagram for autolabcli application. Update on [this](https://github.com/AutolabJS/autolabcli/wiki/Call-graphs-autolabcli-ng) page.~~
-
-1. ~~`autolabjs init` must handle the password containing special characters. [see issue #32](https://github.com/AutolabJS/autolabcli/issues/32).~~
-
-1. ~~Debug messages sent to log manager by [Winston logger](https://github.com/winstonjs/winston).~~
-
-1. ~~package (Module dependency) diagram for autolabcli application. Update on [this](https://github.com/AutolabJS/autolabcli/wiki/AutolabcliNG) page.~~
-
-1. ~~Refactor long unit and integration tests.~~
-
-1. ~~Add / move validation to controllers.~~
+### Desirable Features in Descending Order
 
 1. Update feature tests based on the logger module.
 
@@ -54,6 +38,26 @@
 
 1. Implement the following commands      
     `autolabjs eval team --list <student_team_csv>`    
+
+
+### Completed Features
+1. Filter sensitive output from stdout and stderr of console.
+
+1. Generate proper error conditions. [see issue #27](https://github.com/AutolabJS/autolabcli/issues/27).
+
+1. Sequence diagram for autolabcli application. Update on [this](https://github.com/AutolabJS/autolabcli/wiki/Call-graphs-autolabcli-ng) page.
+
+1. `autolabjs init` must handle the password containing special characters. [see issue #32](https://github.com/AutolabJS/autolabcli/issues/32).
+
+1. Debug messages sent to log manager by [Winston logger](https://github.com/winstonjs/winston).
+
+1. package (Module dependency) diagram for autolabcli application. Update on [this](https://github.com/AutolabJS/autolabcli/wiki/AutolabcliNG) page.
+
+1. Refactor long unit and integration tests.
+
+1. Add / move validation to controllers.
+
+
 
 ### References ###
 
