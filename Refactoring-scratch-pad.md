@@ -10,6 +10,8 @@
     `autolabjs show labs` #show active labs only    
     `autolabjs show labs -c <category>` #categories are: scheduled, active, late, expired, all    
 
+1. Refactoring of socket.io into a wrapper module with timeouts for all socket events and also a list of allowed events for each socket event.
+
 1. Implement the following commands for admin of autolab servers (for now main server, but autolabcli need not concern itself with the name of the autolabjs component it is interacting with.     
     `autolabjs eval bulk --list <student_list>`    
 
@@ -17,22 +19,22 @@
     `autolabjs lab update`    
     `autolabjs lab delete`    
 
-1. Extend eval command to show the evaluation log.    
-    `autolabjs eval [-l <lab_name> --lang <language>]`    
-   The evaluation log can also be saved as `username_labname_language_eval.log` along side other log files. Since the evaluation logs are going to be long, we can ask the user before displaying the logs. Optionally, the logs can be displayed using `exec("cat username_labname_language_eval.log | less")`.
-
-1. Refactoring of socket.io into a wrapper module with timeouts for all socket events and also a list of allowed events for each socket event.
-
 1. [isomorphic-git](https://github.com/isomorphic-git/isomorphic-git) seems like an ES2017 compatible, well-written and documented git library. Another possibility is [nodegit](http://www.nodegit.org). [nodegit](http://www.nodegit.org) is a node.js compatible wrapper for [libgit2](https://libgit2.github.com/). We can use one of these two libraries to integrate git functionality into autolabjs.
 
 1. **Refactoring of views**  so that we can swap views based on configuration.    
+   * migration of validation from lib/controller to lib/model/validate
    * interface-level (object-level) compatibility between the views
    * dependency injection of view into view controller
        * Right number of view objects -- not one global view, or not too many small view objects
 
 1. Exception handling for all commands
+   * validation of JSON files (prefs, labs, course etc) using validator.
 
 1. Change from CommonJS modules to [ES6 modules](http://exploringjs.com/es6/ch_modules.html) with the help of [esm](https://github.com/standard-things/esm). For a project that utilizes ES6 modules well, see [moment](https://github.com/moment/moment/tree/develop/src). Also see a [tutorial](https://medium.com/computed-comparisons/commonjs-vs-amd-vs-requirejs-vs-es6-modules-2e814b114a0b).
+
+1. Extend eval command to show **long** evaluation logs.    
+    `autolabjs eval [-l <lab_name> --lang <language>]`    
+   The evaluation log can also be saved as `username_labname_language_eval.log` along side other log files. Since the evaluation logs are going to be long, we can ask the user before displaying the logs. Optionally, the logs can be displayed using `exec("cat username_labname_language_eval.log | less")`.
 
 1. Application working both as a standalone cli and also as a library-level dependency
 
