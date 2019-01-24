@@ -34,7 +34,11 @@ We can apply the following refactoring.
    * www
       * structure to be decided based on framework chosen
 
-
+Some suggestions for future:
+* At the moment we are writing the use cases in (lib/model) along the lines of [transaction script](https://www.martinfowler.com/eaaCatalog/transactionScript.html). For now, we will not build a domain model on the client side.
+* The data source layer uses inheritance to support multiple connection types. At the moment, there is only socket.io connection type to AutolabJS server. We need to build a module following [Remote Facade](https://www.martinfowler.com/eaaCatalog/remoteFacade.html) pattern to properly abstract the details of communication protocols. 
+* All the views shall have their own [page controllers](https://www.martinfowler.com/eaaCatalog/pageController.html) which will be put in views module.
+ 
 Clear answers to our questions on architectural layering will come from reading the book: Eric Evans, Domain Driven Design.
 
 
@@ -68,7 +72,7 @@ Each of the views can implement the View interface and a controller can receive 
 1. Martin Fowler, [anaemic domain models](https://martinfowler.com/bliki/AnemicDomainModel.html)
 1. Service layer [illustration](https://martinfowler.com/eaaCatalog/serviceLayer.html)
 1. Craig Larman's [GRASP pattern](https://en.wikipedia.org/wiki/GRASP_(object-oriented_design))
-
+1. Martin Fowler, Patterns of Enterprise Architecture, 1999.
 
 ### Random Ideas
 We can also use Inversion of Control frameworks like [electrolyte](https://github.com/jaredhanson/electrolyte) or [scatter](https://github.com/mariocasciaro/scatter) or [intravenous](http://www.royjacobs.org/intravenous/). But, IoC is not a favorite pattern among JS community, especially since JS is a dynamic language.
