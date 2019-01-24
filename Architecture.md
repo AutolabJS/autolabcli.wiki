@@ -72,7 +72,7 @@ Each of the views can implement the View interface and a controller can receive 
 1. Martin Fowler, [anaemic domain models](https://martinfowler.com/bliki/AnemicDomainModel.html)
 1. Service layer [illustration](https://martinfowler.com/eaaCatalog/serviceLayer.html)
 1. Craig Larman's [GRASP pattern](https://en.wikipedia.org/wiki/GRASP_(object-oriented_design))
-1. Martin Fowler, Patterns of Enterprise Architecture, 1999.
+1. Martin Fowler, Patterns of Enterprise Architecture, 1999. [index](https://www.martinfowler.com/eaaCatalog/index.html)
 
 ### Random Ideas
 We can also use Inversion of Control frameworks like [electrolyte](https://github.com/jaredhanson/electrolyte) or [scatter](https://github.com/mariocasciaro/scatter) or [intravenous](http://www.royjacobs.org/intravenous/). But, IoC is not a favorite pattern among JS community, especially since JS is a dynamic language.
