@@ -20,8 +20,8 @@ To map these concepts to Autolabcli, we have the following.
 We have written use cases without having a coherent domain model. So if we look closely, we will find repetitive functionality among different use cases. So creating a coherent domain model will remove repetitive code from `lib/model`.
 
 We can apply the following refactoring.
-* data source layer ---> connection mgmt to AutolabJS server; location to be decided
-* model ---> lib/model (functions that are domain specific and useful across use cases)
+* data source layer ---> lib/data (connection management to AutolabJS server and local preferences manager)
+* model ---> lib/model (functions that are domain specific and useful across use cases; will be empty for now)
 * service / use cases ---> lib/controllers (view agnostic; the present lib/model code comes here)
 * user interface
    * cli/
@@ -36,7 +36,9 @@ We can apply the following refactoring.
 
 Some suggestions for future:
 * At the moment we are writing the use cases in (lib/model) along the lines of [transaction script](https://www.martinfowler.com/eaaCatalog/transactionScript.html). For now, we will not build a domain model on the client side.
-* The data source layer uses inheritance to support multiple connection types. At the moment, there is only socket.io connection type to AutolabJS server. We need to build a module following [Remote Facade](https://www.martinfowler.com/eaaCatalog/remoteFacade.html) pattern to properly abstract the details of communication protocols. 
+* The data source layer uses inheritance to support multiple connection types. At the moment, there is only socket.io connection type to AutolabJS server. We need to build a module following [Remote Facade](https://www.martinfowler.com/eaaCatalog/remoteFacade.html) pattern to properly abstract the details of communication protocols.    
+   One way to achieve this is to create an abstract interface named `connect.js` in lib/model and have a concrete implementation of the abstract interface to exist in lib/data.    
+   We can also apply the same ideas to [preference-manager.js](https://github.com/AutolabJS/autolabcli/blob/master/lib/utils/preference-manager.js).
 * All the views shall have their own [page controllers](https://www.martinfowler.com/eaaCatalog/pageController.html) which will be put in views module.
  
 Clear answers to our questions on architectural layering will come from reading the book: Eric Evans, Domain Driven Design.
