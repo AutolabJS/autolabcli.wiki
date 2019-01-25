@@ -1,23 +1,31 @@
 This page details the steps to run the unit / integration / functional tests on Autolabcli. The instructions also include steps required to upload the code coverage to different websites.
 
-* To run unit tests-
+### Unit Tests
+To run unit tests-
 ```
 > npm run unit
 ```
-* To upload unit test coverage report-
+
+To upload unit test coverage report-
 ```
 > CODECOV_TOKEN=<token> npm run post-unit
 ```
 
-* To run integration tests coverage-
+### Integration Tests
+
+To run integration tests coverage-
 ```
 > npm run integration
 ```
-* To upload integration test coverage report-
+
+To upload integration test coverage report-
 ```
 > CODECOV_TOKEN=<token> npm run post-integration
 ```
-* Feature tests connect to the deployment server for testing. Hence it is important to have correct server preferences  before running the tests. The see the current preferences run - 
+
+### Feature Tests
+
+Feature tests connect to the deployment server for testing. Hence it is important to have correct server preferences  before running the tests. The see the current preferences run - 
 ```
 autolabjs prefs show.
 ```
