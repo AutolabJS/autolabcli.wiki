@@ -28,7 +28,7 @@ autolabjs prefs changeserver --host <host> --port <port>
 
 Also the following steps have to be completed before running the feature test suite:
 1. Create the following users on the `Gitlab` server with corresponding passwords :
-    - Username: `AutolabJS_Tester` ; Password: `autolabjs123`
+    - Username and Name: `AutolabJS_Tester` ; Password: `autolabjs123`
     - Username: `testuser` ; Password: (can be anything)
     - Username: `lab_author`; Password: (can be anything)
 1. Create a `test` lab and update the same on lab_author to be evaluated, in java.
