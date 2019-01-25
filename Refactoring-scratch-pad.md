@@ -19,7 +19,8 @@
     `autolabjs lab update`    
     `autolabjs lab delete`    
 
-1. [isomorphic-git](https://github.com/isomorphic-git/isomorphic-git) seems like an ES2017 compatible, well-written and documented git library. Another possibility is [nodegit](http://www.nodegit.org). [nodegit](http://www.nodegit.org) is a node.js compatible wrapper for [libgit2](https://libgit2.github.com/). We can use one of these two libraries to integrate git functionality into autolabjs.
+1. [isomorphic-git](https://github.com/isomorphic-git/isomorphic-git) seems like an ES2017 compatible, well-written and documented git library. Another possibility is [nodegit](http://www.nodegit.org). [nodegit](http://www.nodegit.org) is a node.js compatible wrapper for [libgit2](https://libgit2.github.com/). We can use one of these two libraries to integrate git functionality into autolabjs.    
+   Another choice is to create a facade around [node-gitlab](https://github.com/node-gitlab/node-gitlab) or [python-gitlab](https://github.com/python-gitlab/python-gitlab) or [hub](https://github.com/github/hub). Interface compatibility with [hub](https://github.com/github/hub) is likely a good design decision.
 
 1. **Refactoring of views**  so that we can swap views based on configuration.    
    * migration of validation from lib/controller to lib/model/validate
