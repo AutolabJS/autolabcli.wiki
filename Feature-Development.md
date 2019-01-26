@@ -33,6 +33,8 @@ test/
         output/
           init.js
       controller/
+        validate/
+          init.js
         index.js
         init.js
       model/
@@ -73,6 +75,9 @@ test/
           init.js
           eval.js
       controller/
+        validate/
+          init.js
+          eval.js
         index.js
         init.js
         eval.js
