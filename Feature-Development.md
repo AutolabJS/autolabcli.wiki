@@ -11,6 +11,8 @@ lib/
     output/
       init.js
   controller/
+    validate/
+      init.js
     index.js
     init.js
   model/
