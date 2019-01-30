@@ -14,32 +14,43 @@ Cucumber.js is available as an npm module.
 In a Gherkin defined test, you have the concept of features and scenarios. These are analogous to test suites and test cases in other testing frameworks, allowing for a clean way to structure your tests.
 
 A scenario is literally just a single test. It should test exactly one thing in your application.
-A feature is a group of related scenarios. As such, it will test many related things in your application. Ideally the features in the Gherkin files will closely map on to the Features in the application — hence the name.
+A feature is a group of related scenarios. As such, it will test many related things in your application. Ideally, the features in the Gherkin files will closely map on to the Features in the application — hence the name.
 
 Every Gherkin file contains exactly one feature, and every feature contains one or more scenarios.
 Scenarios are then comprised of steps, which are ordered in a specific manner:
 
 * Given – These steps are used to set up the initial state before you do your test
 * When – These steps are the actual test that is to be executed
-* Then – These steps are used to assert on the outcome of the test
+* Then – These steps are used to assert the outcome of the test
 
-Gherkin files are designed to be _human readable_, and to give benefit to anyone involved in the product development. This includes non-technical people, so the Gherkin files should always be written in business language and not technical language.
+Gherkin also gives more keywords like And, But which are used when we several Given's, When's or Then's. These should be used wherever possible to increase the readability of the scenarios, making sure each step does exactly one thing. 
 
-#### An Example Gherkin Test
+It also provides Background steps. These are useful when we find ourselves using the same given steps over all the scenarios of the feature. A Background is run before each scenario, but after any Before hooks. They provide a context to each Scenario. 
+The key idea is, you can only have one set of Background steps per feature. If you need different Background steps for different scenarios, you’ll need to split them into different feature files.
+
+Gherkin files are designed to be _human readable_ and to give benefit to anyone involved in the product development. This includes non-technical people, so the Gherkin files should always be written in business language and not technical language.
+
+#### An Example Gherkin File
 The following is an example Gherkin for searching Google for Cucumber.js:
 
 ```
-Given I have loaded Google
-When I search for "cucumber.js"
-Then the first result is "GitHub - cucumber/cucumber-js: Cucumber for JavaScript"
+Feature: Google search
+  Backround:
+    Given I am connected to the internet
+
+  Senario: I search for cucmber.js
+    Given I have loaded Google
+    When I search for "cucumber.js"
+    Then the first result is "GitHub - cucumber/cucumber-js: Cucumber for JavaScript"
 ```
 ### Cucumber.js
 
-Once you have written your test cases in Gherkin form, you need some way to execute them. In the JavaScript world, there is a module called Cucumber.js that allows you to do this. It works by allowing you to define JavaScript code that it can connect to the various steps defined inside of your Gherkin files. It then runs the tests by loading the Gherkin files and executing the JavaScript code associated with each step in the correct order.
+Once you have written your test cases in Gherkin form, you need some way to execute them. In the JavaScript world, there is a module called Cucumber.js that allows you to do this. It works by allowing you to define JavaScript code that it can connect to the various steps defined inside of your Gherkin files. It then runs the tests by loading the Gherkin files and executing the JavaScript code associated with each step of a given senario in the correct order. ( i.e Before Hooks --> Background Steps --> Given --> When --> Then )
 
 For example, in the above example you would have the following steps:
 
 ```Javascript
+Given('I am connected to the internet', function() {});
 Given('I have loaded Google', function() {});
 When('I search for {stringInDoubleQuotes}', function() {});
 Then('the first result is {stringInDoubleQuotes}', function() {});
@@ -73,24 +84,20 @@ Feature: Addition
 
 Create a new file in steps directory called _addition.js_ and add this - 
 ```Javascript
-const defineSupportCode = require('cucumber').defineSupportCode;
+const { Given, Then, When } = require('cucumber');
 const assert = require('assert');
 
-defineSupportCode(function({ Given, Then, When }) {
-  let answer = 0;
-
-  Given('I start with {int}', function (input) {
-    answer = input;
-  });
-  When('I add {int}', function (input) {
-    answer = answer + input;
-  });
-  Then('I end up with {int}', function (input) {
-    assert.equal(answer, input);
-  });
+Given('I start with {int}', function (input) {
+  this.answer = input;
+});
+When('I add {int}', function (input) {
+  this.answer += input;
+});
+Then('I end up with {int}', function (input) {
+  assert.equal(this.answer, input);
 });
 ```
-The **defineSupportCode** hook is Cucumber.js’s way of allowing you to provide code that it will use for a variety of different situations. Essentially any time you want to write code that Cucumber will call directly, it needs to be inside one of these blocks.
+Each of the senarios are executed in a virtual notion of a World. The `this` passed to each of the steps in the senario helps to maintain the state. Further, the scope of the `this` is that of the Senario itself. 
 
 Placeholders are placed into the step string, and these placeholders will be extracted out from the Gherkins files and made available as parameters to your function.
 
@@ -118,6 +125,28 @@ Feature: Addition
 6 steps (6 passed)
 0m00.001s
 ```
+
+### Hooks
+
+Cucumber-js also provides various hooks. They are typically used for setup and teardown of the environment before and after each scenario. The main ones under consideration in this docs is the Before and After hook.
+
+* Before - This hook runs before each of senario, of all the features in the suite. (i.e. it is independent of the Feature being tested)
+* After - Similarly, this runs after each senario.
+
+In this project we use the Before and After hooks to set up stubs/mocks needed by the senarios to assert on.
+
+
+### Note
+  * Step definitions aren’t linked to a particular feature file or scenario. The file, class or package name of a step definition does not affect what Gherkin steps it will match. The only thing that matters is the step definition’s expression.
+  * Whatever happens in a Before hook is invisible to people who only read the features. Prefer Background steps wherever such visibility is neessary. 
+  * Please note that if you use arrow functions, you won’t be able to share state between steps! 
+  ```
+  Given('I have {int} user in my chat', users => {
+    // Don't do this. The value of "this" is the "global" object
+    this.users = users;
+  })
+  ```
+  Hence, we use the good old JavaScript functions throughout the Feature tests. 
 
 ### Asynchronous Step Definitions
 
@@ -195,3 +224,5 @@ Feature: Addition
 ### References
 * [Cucumber.js](https://github.com/cucumber/cucumber-js)
 * [Getting Started with Cucumber](https://www.sitepoint.com/bdd-javascript-cucumber-gherkin/)
+* [Cucumber Docs](https://docs.cucumber.io/)
+* [Todd Anderson's blog on World and Background](https://custardbelly.com/blog/blog-posts/2014/01/22/cucumberjs-world/)
