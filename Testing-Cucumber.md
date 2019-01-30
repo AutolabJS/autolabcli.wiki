@@ -97,7 +97,7 @@ Then('I end up with {int}', function (input) {
   assert.equal(this.answer, input);
 });
 ```
-Each of the senarios are executed in a virtual notion of a World. The `this` passed to each of the steps in the senario helps to maintain the state. Further, the scope of the `this` is that of the Senario itself. 
+Each of the scenarios are executed in an isolated context called `World`. The `this` passed to each of the steps in the scenario helps to maintain the state. Further, the scope of the `this` is that of the Scenario itself. 
 
 Placeholders are placed into the step string, and these placeholders will be extracted out from the Gherkins files and made available as parameters to your function.
 
@@ -107,7 +107,7 @@ Execute the test like this -
 
 The -r flag is a directory containing JavaScript files to automatically require for the tests.
 
-And the output will be as follows, indication that all the cases have passed.
+And the output will be as follows, an indication that all the cases have passed.
 ```
 Feature: Addition
 
@@ -130,23 +130,33 @@ Feature: Addition
 
 Cucumber-js also provides various hooks. They are typically used for setup and teardown of the environment before and after each scenario. The main ones under consideration in this docs is the Before and After hook.
 
-* Before - This hook runs before each of senario, of all the features in the suite. (i.e. it is independent of the Feature being tested)
-* After - Similarly, this runs after each senario.
+* Before - This hook runs before each of scenario, of all the features in the suite. (i.e. it is independent of the Feature being tested)
+* After - Similarly, this runs after each scenario, of all the features in the suite.
 
-In this project we use the Before and After hooks to set up stubs/mocks needed by the senarios to assert on.
+Also the hooks recieve the `this` context of the senario under execution. In this project, we use the Before and After hooks to set up stubs/mocks needed by the scenarios to assert on.
 
-
+The following example explains it: 
+```js
+// setup
+Before(function () {
+  this.logStub = sinon.stub(console, 'log');
+});
+// teardown
+After(function () {
+  this.logStub.restore();
+});
+```
 ### Note
   * Step definitions aren’t linked to a particular feature file or scenario. The file, class or package name of a step definition does not affect what Gherkin steps it will match. The only thing that matters is the step definition’s expression.
-  * Whatever happens in a Before hook is invisible to people who only read the features. Prefer Background steps wherever such visibility is neessary. 
+  * Whatever happens in a Before hook is invisible to people who only read the features. Prefer Background steps wherever such visibility is necessary. 
   * Please note that if you use arrow functions, you won’t be able to share state between steps! 
-  ```
-  Given('I have {int} user in my chat', users => {
-    // Don't do this. The value of "this" is the "global" object
-    this.users = users;
-  })
-  ```
-  Hence, we use the good old JavaScript functions throughout the Feature tests. 
+    ```js
+    Given('I have {int} user in my chat', users => {
+      // Don't do this. The value of "this" is the "global" object
+      this.users = users;
+    })
+    ```
+    Hence, we use the good old JavaScript functions throughout the Feature tests. 
 
 ### Asynchronous Step Definitions
 
@@ -178,7 +188,7 @@ When('I make an API call using promises', async () => {
 ```
 
 ### Scenario Outlines
-Scenario outlines are a way of generating scenarios from a table of test data. This allows for parameterised testing in an even more efficient way than before, since we can have the exact same test script repeated many times with different values inserted.
+Scenario outlines are a way of generating scenarios from a table of test data. This allows for parameterized testing in an even more efficient way than before, since we can have the exact same test script repeated many times with different values inserted.
 
 Here is an example -
 ```
@@ -219,6 +229,30 @@ Feature: Addition
 3 scenarios (3 passed)
 9 steps (9 passed)
 0m00.001s
+```
+
+### World
+
+*World* is an isolated context for each scenario, exposed to the hooks and steps as `this`. 
+
+One can set their own World constructor, for example (consider a web page testing using seleinum) :
+```javascript
+// world.js
+var { setWorldConstructor } = require('cucumber');
+
+function CustomWorld() {
+  this.driver = new seleniumWebdriver.Builder()
+    .forBrowser('firefox')
+    .build();
+
+  // Returns a promise that resolves to the element
+  this.waitForElement = function(locator) {
+    var condition = seleniumWebdriver.until.elementLocated(locator);
+    return this.driver.wait(condition)
+  }
+}
+
+setWorldConstructor(CustomWorld)
 ```
 
 ### References
