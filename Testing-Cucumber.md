@@ -149,7 +149,11 @@ After(function () {
 });
 ```
 
-All the hooks are to be written in a different file, `steps/hooks.js` in this project. These hooks are automatically used when we run the test suite using `cucumber.js features/ -r steps/`
+All the hooks are to be written in a different file, `steps/hooks.js` in this project. These hooks are automatically used when we run the test suite using `cucumber.js features/ -r steps/`. 
+
+We use the Before and the After hooks to mainly setup the test doubles, as we do in any other testing framework. These setups and teardowns are not required to be visible to a person reading/setting up the Feature tests(Ghekrin docs), rather are necessary for the testing and programming purposes. 
+
+The order of execution is: `{Before hook, Background steps, Scenario steps, After hook}` for each of the scenarios. The background steps and scenario steps are written in the steps file of a feature. The Before and After hooks are in `steps/hooks.js`.
 
 ### Note
   * Step definitions aren’t linked to a particular feature file or scenario. The file, class or package name of a step definition does not affect what Gherkin steps it will match. The only thing that matters is the step definition’s expression.
