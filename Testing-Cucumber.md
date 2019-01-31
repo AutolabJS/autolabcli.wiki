@@ -133,7 +133,7 @@ Cucumber-js also provides various hooks. They are typically used for setup and t
 * Before - This hook runs before each of scenario, of all the features in the suite. (i.e. it is independent of the Feature being tested)
 * After - Similarly, this runs after each scenario, of all the features in the suite.
 
-Also the hooks recieve the `this` context of the senario under execution. In this project, we use the Before and After hooks to set up stubs/mocks needed by the scenarios to assert on.
+Also, the hooks receive the `this` context of the scenario under execution. In this project, we use the Before and After hooks to set up stubs/mocks needed by the scenarios to assert on.
 
 The following example explains it: 
 ```js
@@ -146,6 +146,9 @@ After(function () {
   this.logStub.restore();
 });
 ```
+
+All the hooks are to be written in a different file, `steps/hooks.js` in this project. These hooks are automatically used when we run the test suite using `cucumber.js features/ -r steps/`
+
 ### Note
   * Step definitions aren’t linked to a particular feature file or scenario. The file, class or package name of a step definition does not affect what Gherkin steps it will match. The only thing that matters is the step definition’s expression.
   * Whatever happens in a Before hook is invisible to people who only read the features. Prefer Background steps wherever such visibility is necessary. 
