@@ -137,6 +137,8 @@ Also, the hooks receive the `this` context of the scenario under execution. In t
 
 The following example explains it: 
 ```js
+// hooks.js
+
 // setup
 Before(function () {
   this.logStub = sinon.stub(console, 'log');
