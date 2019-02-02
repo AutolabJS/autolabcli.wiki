@@ -24,6 +24,7 @@
     * [Test Doubles](https://github.com/AutolabJS/autolabcli/wiki/Test-Doubles)
 * [Libraries](https://github.com/AutolabJS/autolabcli/wiki/Notes-on-Libraries)
 * [Debug Techniques](https://github.com/AutolabJS/autolabcli/wiki/Debug-Techniques)
+* [Arrow Functions](https://github.com/AutolabJS/autolabcli/wiki/Arrow-functions)
 
 ### Miscellaneous
 * Autolabcli v0.1.1 Docs
