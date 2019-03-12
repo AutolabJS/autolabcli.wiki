@@ -21,6 +21,7 @@ commander.js - most-popular CLI framework in node.js [website](https://github.co
 [taskbook](https://github.com/klaussinani/taskbook) uses [signale](https://github.com/klaussinani/signale) and chalk for interactive terminal task boards; we might learn from taskbook's use of signale to show case evaluation results.    
 [randomatic](https://www.npmjs.com/package/randomatic) - produce random passwords: can be used for creating new user accounts on GitLab.    
 [mockberry](https://github.com/antonmedv/monkberry) - minimalistic web MVC framework    
+[got](https://github.com/sindresorhus/got) - minimalistic HTTP client framework    
 
 ## Documentation ##
 JSDoc - [home](http://usejsdoc.org/), [tutorial](https://dzone.com/articles/introduction-jsdoc)
